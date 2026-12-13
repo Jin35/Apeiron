@@ -393,6 +393,10 @@ function place(
   });
   const objects = [...built, ...laidOut.objects];
   stampRepeats(objects, labeled);
+  // A scatter whose area is the whole device does not fit the parent it is
+  // drawn in. Seat that repeat in a row on the parent's inner edge so every
+  // copy, and the label, stays inside the parent.
+  seatOverflowingScatters(objects);
   // A node whose fit sits on the camera ceiling is invisible: the fade ends
   // exactly where the camera stops. The carbon disc is smaller than its bond,
   // and the die-wide transistor ladder now puts silicon and hafnia there too.
@@ -482,6 +486,103 @@ function stampRepeats(objects: CanvasObject[], nodes: readonly HierarchyNode[]):
       },
     };
   }
+}
+
+/**
+ * Scatter regions are `count / density` in real millimetres. On a part smaller
+ * than that area the points spill out of the parent and land on neighbouring
+ * parts. Those repeats become a row along the parent's inner edge, which is
+ * where a frame-scale feature is drawn.
+ */
+function seatOverflowingScatters(objects: CanvasObject[]): void {
+  const byId = new Map(objects.map((object) => [object.id, object]));
+  for (const object of objects) {
+    const repeat = object.repeat;
+    const region = repeat?.region;
+    if (!repeat || !region || repeat.pattern.kind !== 'scatter' || !object.parentId) continue;
+    const payload = object.payload;
+    if (payload.type !== 'shape' && payload.type !== 'image') continue;
+    const parent = byId.get(object.parentId);
+    const parentSize = payloadSize(parent);
+    if (!parentSize) continue;
+    if (region.width <= parentSize.width + 1e-6 && region.height <= parentSize.height + 1e-6) continue;
+    // A region only a little larger than the parent is clipped in place.
+    // A region much larger than the parent is a device-scale scatter drawn
+    // inside a smaller part: line the copies up on the inner edge.
+    const huge = region.width > parentSize.width * 1.5 || region.height > parentSize.height * 1.5;
+    if (!huge) {
+      object.repeat = { ...repeat, region: regionInside(region, parentSize) };
+      continue;
+    }
+    const pad = Math.min(parentSize.width, parentSize.height) * 0.04;
+    const halfW = payload.width / 2;
+    const halfH = payload.height / 2;
+    const count = Math.max(1, Math.round(repeat.count));
+    const usable = parentSize.height - 2 * (halfH + pad);
+    const pitch = count > 1 ? Math.max(payload.height, usable / (count - 1)) : payload.height;
+    const x = parentSize.width / 2 - halfW - pad;
+    const y = -parentSize.height / 2 + halfH + pad;
+    object.x = x;
+    object.y = y;
+    const span = count > 1 ? pitch * (count - 1) : payload.height;
+    object.repeat = {
+      count: repeat.count,
+      pattern: { kind: 'rows', pitch },
+      region: {
+        x,
+        y: y + span / 2,
+        width: payload.width,
+        height: span + payload.height,
+      },
+      ...repeatStyleOf(repeat),
+    };
+    const label = byId.get(`${object.id}-label`);
+    if (!label || label.payload.type !== 'text') continue;
+    // Inward and down, clear of both axes, still inside the parent.
+    const angle = (148 * Math.PI) / 180;
+    const reach =
+      halfW +
+      label.payload.width / 2 +
+      Math.max(payload.width, payload.height) * 0.2;
+    const lx = x + Math.cos(angle) * reach;
+    const ly = y + Math.sin(angle) * reach;
+    const maxX = parentSize.width / 2 - label.payload.width / 2;
+    const maxY = parentSize.height / 2 - label.payload.height / 2;
+    label.x = maxX > 0 ? Math.min(maxX, Math.max(-maxX, lx)) : lx;
+    label.y = maxY > 0 ? Math.min(maxY, Math.max(-maxY, ly)) : ly;
+  }
+}
+
+function regionInside(
+  region: { x: number; y: number; width: number; height: number },
+  parent: { width: number; height: number },
+): { x: number; y: number; width: number; height: number } {
+  const width = Math.min(region.width, parent.width);
+  const height = Math.min(region.height, parent.height);
+  const limitX = Math.max(0, parent.width / 2 - width / 2);
+  const limitY = Math.max(0, parent.height / 2 - height / 2);
+  return {
+    x: Math.min(limitX, Math.max(-limitX, region.x)),
+    y: Math.min(limitY, Math.max(-limitY, region.y)),
+    width,
+    height,
+  };
+}
+
+function payloadSize(object: CanvasObject | undefined): { width: number; height: number } | null {
+  if (!object) return null;
+  const payload = object.payload;
+  if (payload.type !== 'image' && payload.type !== 'shape') return null;
+  if (!(payload.width > 0) || !(payload.height > 0)) return null;
+  return { width: payload.width, height: payload.height };
+}
+
+function repeatStyleOf(repeat: NodeRepeat): Pick<NodeRepeat, 'opacity' | 'occupancy' | 'seed'> {
+  return {
+    ...(repeat.opacity !== undefined ? { opacity: repeat.opacity } : {}),
+    ...(repeat.occupancy !== undefined ? { occupancy: repeat.occupancy } : {}),
+    ...(repeat.seed !== undefined ? { seed: repeat.seed } : {}),
+  };
 }
 
 /** Repeated views are faint unless the hierarchy names an opacity. Parts stay opaque. */
