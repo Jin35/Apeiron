@@ -620,10 +620,24 @@ function placeLabel(
   }
   const gap = Math.min(node.width, node.height) * 0.12;
   const reach = halfExtent(node.width, node.height, angle) + halfExtent(label.width, label.height, angle) + gap;
+  const spot = clampInside(node.x + Math.cos(angle) * reach, node.y + Math.sin(angle) * reach, label.width, label.height, parent);
+  return { ...spot, scale: 1 };
+}
+
+/** Keep a label box inside the parent. A label larger than the parent is left as placed. */
+function clampInside(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  parent: { width: number; height: number },
+): { x: number; y: number } {
+  const maxX = parent.width / 2 - width / 2;
+  const maxY = parent.height / 2 - height / 2;
+  if (!(maxX > 0) || !(maxY > 0)) return { x, y };
   return {
-    x: node.x + Math.cos(angle) * reach,
-    y: node.y + Math.sin(angle) * reach,
-    scale: 1,
+    x: Math.min(maxX, Math.max(-maxX, x)),
+    y: Math.min(maxY, Math.max(-maxY, y)),
   };
 }
 
