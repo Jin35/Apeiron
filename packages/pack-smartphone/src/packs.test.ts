@@ -565,8 +565,10 @@ describe('smartphone pack', () => {
     expect(planAt(2.5, 'phone')).toBe(1);
 
     const battery = mustRect('battery');
-    expect(store.countInBand(batteryFit, fit, desktop, { x: battery.x, y: battery.y })).toBe(2);
-    expect(store.countInBand(batteryFit * 1.3, fit, desktop, { x: battery.x, y: battery.y })).toBe(6);
+    // The midframe still contains this point, so its children leave over the
+    // battery's own 1×–1.6× fade instead of dropping out on the first frame.
+    expect(store.countInBand(batteryFit, fit, desktop, { x: battery.x, y: battery.y })).toBe(8);
+    expect(store.countInBand(batteryFit * 1.3, fit, desktop, { x: battery.x, y: battery.y })).toBe(12);
     expect(store.countInBand(batteryFit * reveal, fit, desktop, { x: battery.x, y: battery.y })).toBe(4);
 
     const view = desktop;
