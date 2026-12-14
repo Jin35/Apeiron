@@ -91,14 +91,14 @@ describe('smartphone deep zoom', () => {
       expect(ids.has(`${node.id}-link`), node.id).toBe(true);
     }
     const transistor = smartphoneObjects.find((object) => object.id === 'transistor-label');
-    expect(transistor?.payload).toMatchObject({ type: 'text', text: 'Transistor ×~11.52 billion' });
-    expect(labelText('dram-cell')).toBe('DRAM cell ×~34.36 billion');
-    expect(labelText('nand-cell')).toBe('NAND memory cell ×~365.01 billion');
-    expect(labelText('sram-bitcell')).toBe('SRAM bitcell ×~397.88 million');
-    expect(labelText('display-pixel')).toBe('Display pixel ×~2.97 million');
+    expect(transistor?.payload).toMatchObject({ type: 'text', text: 'Transistor ×~1.92 billion' });
+    expect(labelText('dram-cell')).toBe('DRAM cell ×112');
+    expect(labelText('nand-cell')).toBe('NAND memory cell ×~13.11 million');
+    expect(labelText('sram-bitcell')).toBe('SRAM bitcell ×~292.32 million');
+    expect(labelText('display-pixel')).toBe('Display pixel ×~1.32 million');
     expect(labelText('sensor-pixel')).toBe('Sensor pixel ×~48 million');
-    // Logic transistors plus six per SRAM bit cell. The die target is 15 billion.
-    expect(96 * 100 * 100 * 100 * 30 * 4 + 6 * 100 * 100 * 812 * 49).toBe(13907280000);
+    // Logic transistors, plus six per SRAM bit cell. The factors are the per-parent counts that fit.
+    expect(96 * 100 * 100 * 100 * 5 * 4 + 6 * 100 * 100 * 812 * 36).toBe(3673920000);
     const device = smartphoneObjects.find((object) => object.id === 'transistor');
     expect(device?.repeat?.count).toBe(4);
     expect(device?.repeat?.pattern).toMatchObject({ kind: 'rows' });
@@ -117,11 +117,11 @@ describe('smartphone deep zoom', () => {
     expect(smartphoneObjects.find((object) => object.id === 'glass-potassium')?.repeat?.occupancy).toBe(0.25);
     expect(smartphoneObjects.find((object) => object.id === 'glass-sodium')?.repeat?.occupancy).toBe(0.15);
     const pixel = smartphoneObjects.find((object) => object.id === 'display-pixel');
-    expect(pixel?.repeat).toMatchObject({ count: 9, pattern: { kind: 'grid', cols: 3, rows: 3 } });
+    expect(pixel?.repeat).toMatchObject({ count: 4, pattern: { kind: 'grid', cols: 2, rows: 2 } });
     const sensor = smartphoneObjects.find((object) => object.id === 'sensor-pixel');
     expect(sensor?.repeat).toMatchObject({ count: 100, pattern: { kind: 'grid', cols: 10, rows: 10 } });
     const dram = smartphoneObjects.find((object) => object.id === 'dram-cell');
-    expect(dram?.repeat).toMatchObject({ count: 64, pattern: { kind: 'grid', cols: 8, rows: 8 } });
+    expect(dram?.repeat).toMatchObject({ count: 8, pattern: { kind: 'grid', cols: 1, rows: 8 } });
     expect(hierarchyNodes.some((node) => node.id === 'lco-lithium-site')).toBe(false);
     const art = [
       'display',

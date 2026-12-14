@@ -91,9 +91,57 @@ describe('validateBounds', () => {
     expect(validateBounds([plate, hair])).toEqual([]);
     const violations = validateBounds([plate, over]);
     expect(violations).toHaveLength(1);
-    expect(violations[0]?.id).toBe('over');
-    expect(violations[0]?.overflow.left).toBeCloseTo(5e-4);
-    expect(violations[0]?.overflow.right).toBeCloseTo(5e-4);
+    const hit = violations[0];
+    if (!hit || !('overflow' in hit)) throw new Error('expected an overflow');
+    expect(hit.id).toBe('over');
+    expect(hit.overflow.left).toBeCloseTo(5e-4);
+    expect(hit.overflow.right).toBeCloseTo(5e-4);
+  });
+
+  it('reports repeat copies that overlap and allows copies that meet at the pitch', () => {
+    const wide = node('plate', 40, 40);
+    const crowded = node('cells', 2, 2, {
+      parentId: 'plate',
+      repeat: {
+        count: 4,
+        pattern: { kind: 'grid', cols: 2, rows: 2, pitchX: 1, pitchY: 3 },
+      },
+    });
+    expect(validateBounds([wide, crowded])).toEqual([{ id: 'cells', overlap: { x: 1, y: 0 } }]);
+
+    const row = node('stack', 1, 2, {
+      parentId: 'plate',
+      repeat: { count: 3, pattern: { kind: 'rows', pitch: 1 } },
+    });
+    expect(validateBounds([wide, row])).toEqual([{ id: 'stack', overlap: { x: 0, y: 1 } }]);
+
+    const lattice = node('sites', 2, 2, {
+      parentId: 'plate',
+      repeat: {
+        count: 2,
+        pattern: { kind: 'lattice', lattice: 'square', a: 1, cols: 2, rows: 1 },
+      },
+    });
+    expect(validateBounds([wide, lattice])).toEqual([{ id: 'sites', overlap: { x: 1, y: 1 } }]);
+
+    const touching = node('tiles', 2, 2, {
+      parentId: 'plate',
+      x: -1,
+      y: -1,
+      repeat: {
+        count: 2,
+        pattern: { kind: 'grid', cols: 2, rows: 1, pitchX: 2, pitchY: 2 },
+      },
+    });
+    const hair = node('hair-pitch', 2, 2, {
+      parentId: 'plate',
+      x: -1,
+      repeat: {
+        count: 2,
+        pattern: { kind: 'grid', cols: 2, rows: 1, pitchX: 2 - 1e-8, pitchY: 2 },
+      },
+    });
+    expect(validateBounds([wide, touching, hair])).toEqual([]);
   });
 
   it('measures the parent in the space its children are authored in', () => {

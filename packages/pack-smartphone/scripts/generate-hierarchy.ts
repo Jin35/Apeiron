@@ -9,6 +9,7 @@ import {
   MAX_SCALE,
   formatRepeatCount,
   latticeBasis,
+  latticeNeighbourDistance,
   patternBounds,
   repeatTotal,
   validateBounds,
@@ -399,8 +400,9 @@ function place(
   // copy, and the label, stays inside the parent.
   seatOverflowingScatters(objects);
   // Grids, rows, lattices, and the copies around a scatter region still have
-  // to land inside the parent. Shrink a pattern that is larger, then slide it.
-  fitRepeatExtents(objects);
+  // to land inside the parent. A pitch cut of more than about 10%, or one
+  // that would make copies overlap, drops copies instead of tightening pitch.
+  fitRepeatExtents(objects, labeled);
   // A node whose fit sits on the camera ceiling is invisible: the fade ends
   // exactly where the camera stops. The carbon disc is smaller than its bond,
   // and the die-wide transistor ladder now puts silicon and hafnia there too.
@@ -559,11 +561,12 @@ function seatOverflowingScatters(objects: CanvasObject[]): void {
 
 /**
  * The repeat extent — copy rects, or the scatter region they sit in — has to
- * lie inside the parent. A pattern larger than the parent is scaled down on
- * that axis. Whatever still sticks out is slid back in. The label follows
- * the representative copy.
+ * lie inside the parent, and pitched copies must not overlap. A small pitch
+ * trim is kept only when it stays under about 10% and the copies still
+ * clear. Anything tighter keeps the authored pitch and drops copies until
+ * the pattern fits. Whatever still sticks out is slid back in.
  */
-function fitRepeatExtents(objects: CanvasObject[]): void {
+function fitRepeatExtents(objects: CanvasObject[], nodes: HierarchyNode[]): void {
   const byId = new Map(objects.map((object) => [object.id, object]));
   for (const object of objects) {
     const repeat = object.repeat;
@@ -573,9 +576,10 @@ function fitRepeatExtents(objects: CanvasObject[]): void {
     if (!repeat || !parent || !parentSize || !foot) continue;
     if (validateBounds([parent, object]).length === 0) continue;
     shrinkRepeat(object, parentSize, foot);
-    if (repeat.pattern.kind !== 'scatter') syncRepeatRegion(object, foot);
+    if (object.repeat?.pattern.kind !== 'scatter') syncRepeatRegion(object, foot);
     slideRepeatInside(object, parent, parentSize, foot, byId);
   }
+  syncCountMarks(nodes, objects, byId);
   for (const label of objects) {
     if (!label.id.endsWith('-label') || !label.parentId) continue;
     const parent = byId.get(label.parentId);
@@ -587,13 +591,12 @@ function fitRepeatExtents(objects: CanvasObject[]): void {
   }
   const left = validateBounds(objects);
   if (left.length > 0) {
-    const lines = left.map(
-      (violation) =>
-        `${violation.id} overflows ${violation.parentId} by ${violation.overflow.left},${violation.overflow.right},${violation.overflow.top},${violation.overflow.bottom}`,
-    );
-    throw new Error(`repeat still outside its parent:\n${lines.join('\n')}`);
+    throw new Error(`repeat still outside its parent:\n${left.map((violation) => JSON.stringify(violation)).join('\n')}`);
   }
 }
+
+/** Below this, a pitch trim is large enough that copies are dropped instead. */
+const PITCH_KEEP = 0.9;
 
 function shrinkRepeat(
   object: CanvasObject,
@@ -602,27 +605,127 @@ function shrinkRepeat(
 ): void {
   const repeat = object.repeat;
   if (!repeat) return;
-  const eps = boundsSlack(parent.width, parent.height);
-  const limitW = parent.width - 2 * eps;
-  const limitH = parent.height - 2 * eps;
   if (repeat.pattern.kind === 'scatter' && repeat.region) {
     const region = repeat.region;
+    const eps = boundsSlack(parent.width, parent.height);
     object.repeat = {
       ...repeat,
       region: {
         ...region,
-        width: Math.min(region.width, Math.max(0, limitW - foot.w)),
-        height: Math.min(region.height, Math.max(0, limitH - foot.h)),
+        width: Math.min(region.width, Math.max(0, parent.width - foot.w - 2 * eps)),
+        height: Math.min(region.height, Math.max(0, parent.height - foot.h - 2 * eps)),
       },
     };
     return;
   }
-  const bounds = patternBounds(repeat, object.x, object.y, foot.w, foot.h);
-  const spanW = bounds.right - bounds.left - foot.w;
-  const spanH = bounds.bottom - bounds.top - foot.h;
-  const sx = spanScale(spanW, foot.w, limitW, eps);
-  const sy = spanScale(spanH, foot.h, limitH, eps);
+  separateAxes(object, foot);
+  const fitted = object.repeat;
+  if (!fitted || extentFits(fitted, object, foot, parent)) return;
+  const bounds = patternBounds(fitted, object.x, object.y, foot.w, foot.h);
+  const eps = boundsSlack(parent.width, parent.height);
+  const sx = spanScale(bounds.right - bounds.left - foot.w, foot.w, parent.width, eps);
+  const sy = spanScale(bounds.bottom - bounds.top - foot.h, foot.h, parent.height, eps);
   if (sx >= 1 && sy >= 1) return;
+  if (sx < PITCH_KEEP || sy < PITCH_KEEP || scaleOverlaps(fitted, foot, sx, sy)) {
+    trimToParent(object, parent, foot);
+    return;
+  }
+  scalePitch(object, sx, sy);
+}
+
+/** One copy on any axis whose pitch is already smaller than the copy. */
+function separateAxes(object: CanvasObject, foot: { w: number; h: number }): void {
+  const repeat = object.repeat;
+  if (!repeat) return;
+  const pattern = repeat.pattern;
+  if (pattern.kind === 'grid') {
+    let cols = pattern.cols;
+    let rows = pattern.rows;
+    if (cols > 1 && foot.w > pattern.pitchX + pitchSlack(foot.w, pattern.pitchX)) cols = 1;
+    if (rows > 1 && foot.h > pattern.pitchY + pitchSlack(foot.h, pattern.pitchY)) rows = 1;
+    if (cols === pattern.cols && rows === pattern.rows) return;
+    object.repeat = { ...repeat, count: cols * rows, pattern: { ...pattern, cols, rows } };
+    return;
+  }
+  if (pattern.kind === 'rows') {
+    const pitch = Math.abs(pattern.pitch);
+    const stagger = Math.abs(pattern.stagger ?? 0);
+    const clearX = stagger > 0 && stagger + pitchSlack(foot.w, stagger) >= foot.w;
+    if (repeat.count > 1 && !clearX && foot.h > pitch + pitchSlack(foot.h, pitch)) {
+      object.repeat = { ...repeat, count: 1 };
+    }
+    return;
+  }
+  if (pattern.kind === 'lattice') {
+    const gap = latticeNeighbourDistance(pattern.lattice, pattern.a);
+    const size = Math.max(foot.w, foot.h);
+    const basis = pattern.basis ?? latticeBasis(pattern.lattice);
+    if (pattern.cols * pattern.rows * basis > 1 && gap > 0 && size > gap + pitchSlack(size, gap)) {
+      object.repeat = { ...repeat, pattern: { ...pattern, a: pattern.a * (size / gap) } };
+    }
+  }
+}
+
+function trimToParent(
+  object: CanvasObject,
+  parent: { width: number; height: number },
+  foot: { w: number; h: number },
+): void {
+  const repeat = object.repeat;
+  if (!repeat) return;
+  const pattern = repeat.pattern;
+  if (pattern.kind === 'grid') {
+    let cols = pattern.cols;
+    let rows = pattern.rows;
+    while (cols > 1 && !axisFits(cols, Math.abs(pattern.pitchX), foot.w, parent.width)) cols -= 1;
+    while (rows > 1 && !axisFits(rows, Math.abs(pattern.pitchY), foot.h, parent.height)) rows -= 1;
+    object.repeat = { ...repeat, count: cols * rows, pattern: { ...pattern, cols, rows } };
+    return;
+  }
+  if (pattern.kind === 'rows') {
+    let count = Math.max(1, Math.round(repeat.count));
+    const pitch = Math.abs(pattern.pitch);
+    while (count > 1 && !axisFits(count, pitch, foot.h, parent.height)) count -= 1;
+    let stagger = pattern.stagger;
+    if (stagger !== undefined) {
+      const maxStagger = Math.max(0, (parent.width - foot.w) / 2);
+      if (Math.abs(stagger) > maxStagger) stagger = Math.sign(stagger || 1) * maxStagger;
+    }
+    object.repeat = {
+      ...repeat,
+      count,
+      pattern: {
+        kind: 'rows',
+        pitch: pattern.pitch,
+        ...(pattern.stagger !== undefined ? { stagger: stagger ?? 0 } : {}),
+      },
+    };
+    return;
+  }
+  if (pattern.kind === 'lattice') {
+    let cols = pattern.cols;
+    let rows = pattern.rows;
+    const basis = pattern.basis ?? latticeBasis(pattern.lattice);
+    while ((cols > 1 || rows > 1) && !extentFits(object.repeat ?? repeat, object, foot, parent)) {
+      const bounds = patternBounds(object.repeat ?? repeat, object.x, object.y, foot.w, foot.h);
+      const overW = bounds.right - bounds.left - parent.width;
+      const overH = bounds.bottom - bounds.top - parent.height;
+      if (overW >= overH && cols > 1) cols -= 1;
+      else if (rows > 1) rows -= 1;
+      else cols -= 1;
+      const current = object.repeat?.pattern.kind === 'lattice' ? object.repeat.pattern : pattern;
+      object.repeat = {
+        ...repeat,
+        count: cols * rows * basis,
+        pattern: { ...current, cols, rows },
+      };
+    }
+  }
+}
+
+function scalePitch(object: CanvasObject, sx: number, sy: number): void {
+  const repeat = object.repeat;
+  if (!repeat) return;
   const pattern = repeat.pattern;
   if (pattern.kind === 'grid') {
     object.repeat = {
@@ -644,16 +747,79 @@ function shrinkRepeat(
     return;
   }
   if (pattern.kind === 'lattice') {
-    const scale = Math.min(sx, sy);
-    object.repeat = { ...repeat, pattern: { ...pattern, a: pattern.a * scale } };
+    object.repeat = { ...repeat, pattern: { ...pattern, a: pattern.a * Math.min(sx, sy) } };
   }
 }
 
-/** 1 when the span already fits. A zero room keeps a hair of pitch so copies still draw. */
+function scaleOverlaps(repeat: NodeRepeat, foot: { w: number; h: number }, sx: number, sy: number): boolean {
+  const pattern = repeat.pattern;
+  if (pattern.kind === 'grid') {
+    if (pattern.cols > 1 && foot.w > pattern.pitchX * sx + pitchSlack(foot.w, pattern.pitchX * sx)) return true;
+    if (pattern.rows > 1 && foot.h > pattern.pitchY * sy + pitchSlack(foot.h, pattern.pitchY * sy)) return true;
+    return false;
+  }
+  if (pattern.kind === 'rows') {
+    const pitch = Math.abs(pattern.pitch) * sy;
+    return repeat.count > 1 && foot.h > pitch + pitchSlack(foot.h, pitch);
+  }
+  if (pattern.kind === 'lattice') {
+    const gap = latticeNeighbourDistance(pattern.lattice, pattern.a * Math.min(sx, sy));
+    const size = Math.max(foot.w, foot.h);
+    const basis = pattern.basis ?? latticeBasis(pattern.lattice);
+    return pattern.cols * pattern.rows * basis > 1 && size > gap + pitchSlack(size, gap);
+  }
+  return false;
+}
+
+function extentFits(
+  repeat: NodeRepeat,
+  object: CanvasObject,
+  foot: { w: number; h: number },
+  parent: { width: number; height: number },
+): boolean {
+  const bounds = patternBounds(repeat, object.x, object.y, foot.w, foot.h);
+  const eps = boundsSlack(parent.width, parent.height);
+  return (
+    bounds.right - bounds.left <= parent.width + eps && bounds.bottom - bounds.top <= parent.height + eps
+  );
+}
+
+function axisFits(count: number, pitch: number, size: number, parentSpan: number): boolean {
+  const extent = (Math.max(count, 1) - 1) * pitch + size;
+  return extent <= parentSpan + boundsSlack(parentSpan, parentSpan);
+}
+
+function pitchSlack(size: number, pitch: number): number {
+  return Math.max(size, pitch) * 1e-6;
+}
+
+/** 1 when the span already fits. */
 function spanScale(span: number, foot: number, limit: number, eps: number): number {
-  if (!(span > 0) || span + foot <= limit) return 1;
+  if (!(span > 0) || span + foot <= limit + eps) return 1;
   const room = limit - foot;
-  return (room > 0 ? room : eps * 0.25) / span;
+  return room > 0 ? room / span : (eps * 0.25) / span;
+}
+
+function syncCountMarks(
+  nodes: HierarchyNode[],
+  objects: readonly CanvasObject[],
+  byId: Map<string, CanvasObject>,
+): void {
+  for (const node of nodes) {
+    const object = byId.get(node.id);
+    if (!object?.repeat) continue;
+    const total = repeatTotal(objects, node.id);
+    const count = object.repeat.count;
+    const shown = total !== null && total !== count ? total : count;
+    const mark = formatRepeatCount(shown);
+    if (node.countMark === mark) continue;
+    node.countMark = mark;
+    const label = byId.get(`${node.id}-label`);
+    if (!label || label.payload.type !== 'text') continue;
+    const text = `${node.name} ${mark}`;
+    const width = label.payload.text.length > 0 ? (label.payload.width * text.length) / label.payload.text.length : label.payload.width;
+    label.payload = { ...label.payload, text, width };
+  }
 }
 
 function slideRepeatInside(
@@ -663,8 +829,8 @@ function slideRepeatInside(
   foot: { w: number; h: number },
   byId: Map<string, CanvasObject>,
 ): void {
-  const violation = validateBounds([parent, object])[0];
-  if (!violation) return;
+  const violation = validateBounds([parent, object]).find((item) => 'overflow' in item);
+  if (!violation || !('overflow' in violation)) return;
   const dx = axisNudge(violation.overflow.left, violation.overflow.right);
   const dy = axisNudge(violation.overflow.top, violation.overflow.bottom);
   const repeat = object.repeat;
