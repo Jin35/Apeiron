@@ -233,31 +233,32 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.03,
-      "count": "×6",
+      "count": "×44",
       "repeat": {
-        "count": 6,
+        "count": 44,
         "pattern": {
           "kind": "rows",
-          "pitch": 0.030235201793721973
+          "pitch": 0.004581091180866966
         },
         "region": {
           "x": 0.023825321985717116,
-          "y": 0.01007840059790735,
-          "width": 0.03023520179372197,
-          "height": 0.18141121076233183
+          "y": 0,
+          "width": 0.00458109118086697,
+          "height": 0.20156801195814653
         }
       },
       "image": null,
       "place": {
         "parent": "aluminium-frame-scale-window-1",
         "x": 0.023825321985717116,
-        "y": -0.06550960388639758,
+        "y": -0.09849346038863978,
         "width": 0.030235201793721973,
-        "height": 0.030235201793721973
+        "height": 0.030235201793721973,
+        "scale": 0.15151515151515152
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 150488.54265058067
+        "maxScale": 993224.3814938323
       },
       "fade": {
         "fadeIn": [
@@ -268,11 +269,11 @@
       },
       "label": {
         "id": "aluminium-grains-label",
-        "text": "Metal grains ×6",
+        "text": "Metal grains ×44",
         "parent": "aluminium-frame-scale-window-1",
         "x": 0.05189331179493169,
-        "y": -0.037441614077183015,
-        "width": 0.03397680801569507,
+        "y": -0.07042547057942522,
+        "width": 0.036241928550074735,
         "height": 0.005297459314275037,
         "fontSize": 0.0020555274699654335
       },
@@ -300,7 +301,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 1504885.4265058066
+        "maxScale": 9932243.814938324
       },
       "fade": {
         "fadeIn": [
@@ -317,7 +318,7 @@
         "y": 0.00431672341552914,
         "width": 0.008154433923766816,
         "height": 0.0007946188971412556,
-        "fontSize": 0.00030832912049481506
+        "fontSize": 0.000046716533408305316
       },
       "link": {
         "id": "aluminium-grains-scale-window-1-link",
@@ -343,7 +344,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 15048854.26505807
+        "maxScale": 99322438.14938326
       },
       "fade": {
         "fadeIn": [
@@ -360,7 +361,7 @@
         "y": 0.0004469414179312923,
         "width": 0.0008833970084080717,
         "height": 0.00007946188971412554,
-        "fontSize": 0.0000308329120494815
+        "fontSize": 0.00000467165334083053
       },
       "link": {
         "id": "aluminium-grains-scale-window-2-link",
@@ -386,7 +387,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 150488542.65058067
+        "maxScale": 993224381.4938325
       },
       "fade": {
         "fadeIn": [
@@ -403,7 +404,7 @@
         "y": 0.00004393068797421031,
         "width": 0.00008494202003923764,
         "height": 0.000007946188971412553,
-        "fontSize": 0.0000030832912049481492
+        "fontSize": 4.6716533408305294e-7
       },
       "link": {
         "id": "aluminium-grains-scale-window-3-link",
@@ -429,7 +430,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 1504885426.5058064
+        "maxScale": 9932243814.938322
       },
       "fade": {
         "fadeIn": [
@@ -446,7 +447,7 @@
         "y": 0.00000431672341552914,
         "width": 0.000008154433923766817,
         "height": 7.946188971412557e-7,
-        "fontSize": 3.0832912049481504e-7
+        "fontSize": 4.671653340830531e-8
       },
       "link": {
         "id": "aluminium-grains-scale-window-4-link",
@@ -461,34 +462,35 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 2.9e-7,
-      "count": "×6",
+      "count": "×~4.84 thousand",
       "repeat": {
-        "count": 1,
+        "count": 110,
         "pattern": {
           "kind": "grid",
-          "cols": 1,
-          "rows": 1,
+          "cols": 10,
+          "rows": 11,
           "pitchX": 2.882422571001494e-7,
-          "pitchY": 2.882422571001494e-7
+          "pitchY": 2.74865470852018e-7
         },
         "region": {
-          "x": 1.72306883737439e-7,
-          "y": 1.0766929077052934e-7,
-          "width": 2.922736173393124e-7,
-          "height": 2.9227361733931245e-7
+          "x": 7.723719730941798e-8,
+          "y": 0,
+          "width": 0.0000028690457847533626,
+          "height": 0.0000030235201793721977
         }
       },
       "image": null,
       "place": {
         "parent": "aluminium-grains-scale-window-4",
-        "x": 1.72306883737439e-7,
-        "y": 1.0766929077052933e-7,
+        "x": -0.0000012198529596412542,
+        "y": -0.00000137432735426009,
         "width": 2.922736173393124e-7,
-        "height": 2.922736173393124e-7
+        "height": 2.922736173393124e-7,
+        "scale": 0.9404388714733544
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 15567780274.198
+        "maxScale": 109254681964.32155
       },
       "fade": {
         "fadeIn": [
@@ -499,13 +501,13 @@
       },
       "label": {
         "id": "aluminium-atoms-label",
-        "text": "Aluminium atom ×6",
+        "text": "Aluminium atom ×~4.84 thousand",
         "parent": "aluminium-grains-scale-window-4",
-        "x": 7.572126859012016e-7,
-        "y": 4.73159000296605e-7,
-        "width": 5.776057362668163e-7,
+        "x": -6.349471574774917e-7,
+        "y": -0.0000010088376447340143,
+        "width": 0.0000010193042404708523,
         "height": 7.946188971412557e-8,
-        "fontSize": 3.083291204948151e-8
+        "fontSize": 4.671653340830532e-9
       },
       "link": {
         "id": "aluminium-atoms-link",
@@ -1450,17 +1452,17 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 5e-7,
-      "count": "×10",
+      "count": "×100",
       "repeat": {
-        "count": 10,
+        "count": 100,
         "pattern": {
           "kind": "rows",
-          "pitch": 4.8030923575348e-8
+          "pitch": 4.8030923575348e-9
         },
         "region": {
-          "x": 2.737226237404423e-8,
-          "y": -2.6469779601696886e-23,
-          "width": 4.8030923575348e-8,
+          "x": 2.7372262374044233e-8,
+          "y": 2.6469779601696886e-23,
+          "width": 4.8030923575348e-9,
           "height": 4.803092357534801e-7
         }
       },
@@ -1468,13 +1470,14 @@
       "place": {
         "parent": "glass-compression-scale-window-4",
         "x": 2.7372262374044233e-8,
-        "y": -2.1613915608906605e-7,
+        "y": -2.3775307169797258e-7,
         "width": 4.8030923575348e-8,
-        "height": 4.8030923575348e-8
+        "height": 4.8030923575348e-8,
+        "scale": 0.1
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 94731708574.07306
+        "maxScale": 947317085740.7306
       },
       "fade": {
         "fadeIn": [
@@ -1485,11 +1488,11 @@
       },
       "label": {
         "id": "glass-network-label",
-        "text": "Glass network ×10",
+        "text": "Glass network ×100",
         "parent": "glass-compression-scale-window-4",
         "x": 9.389974904837011e-8,
-        "y": -1.7456816860672362e-7,
-        "width": 8.156184500022705e-8,
+        "y": -1.9618208421563015e-7,
+        "width": 8.635960058847571e-8,
         "height": 1.1220557424129909e-8,
         "fontSize": 4.3538161683418175e-9
       },
@@ -1506,7 +1509,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 2e-7,
-      "count": "×30",
+      "count": "×300",
       "repeat": {
         "count": 3,
         "pattern": {
@@ -1531,7 +1534,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 696964557899.5262
+        "maxScale": 6969645578995.262
       },
       "fade": {
         "fadeIn": [
@@ -1542,13 +1545,13 @@
       },
       "label": {
         "id": "glass-silicon-label",
-        "text": "Silicon site ×30",
+        "text": "Silicon site ×300",
         "parent": "glass-network",
         "x": 1.0810926607525156e-8,
         "y": 1.0810926607525156e-8,
-        "width": 8.635960058847572e-9,
+        "width": 9.175707562525545e-9,
         "height": 1.262312710214615e-9,
-        "fontSize": 4.898043189384545e-10
+        "fontSize": 4.8980431893845455e-11
       },
       "link": {
         "id": "glass-silicon-link",
@@ -1563,7 +1566,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 1.6e-7,
-      "count": "×60",
+      "count": "×600",
       "repeat": {
         "count": 6,
         "pattern": {
@@ -1588,7 +1591,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 871205697374.4077
+        "maxScale": 8712056973744.077
       },
       "fade": {
         "fadeIn": [
@@ -1599,13 +1602,13 @@
       },
       "label": {
         "id": "glass-oxygen-label",
-        "text": "Oxygen bridge ×60",
+        "text": "Oxygen bridge ×600",
         "parent": "glass-network",
         "x": -1.0182234869684387e-8,
         "y": 1.0182234869684388e-8,
-        "width": 9.175707562525545e-9,
+        "width": 9.715455066203519e-9,
         "height": 1.262312710214615e-9,
-        "fontSize": 4.898043189384545e-10
+        "fontSize": 4.8980431893845455e-11
       },
       "link": {
         "id": "glass-oxygen-link",
@@ -1620,23 +1623,23 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 3e-7,
-      "count": "×~2.5",
+      "count": "×100",
       "repeat": {
-        "count": 1,
+        "count": 4,
         "pattern": {
           "kind": "grid",
-          "cols": 1,
-          "rows": 1,
+          "cols": 2,
+          "rows": 2,
           "pitchX": 8.160478540680998e-9,
           "pitchY": 8.160478540680998e-9
         },
         "occupancy": 0.25,
         "seed": 21,
         "region": {
-          "x": -4.383278470538804e-9,
-          "y": -4.383278470538804e-9,
-          "width": 9.792574248817199e-9,
-          "height": 9.792574248817199e-9
+          "x": -3.03039200198307e-10,
+          "y": -3.0303920019830536e-10,
+          "width": 1.6320957081361995e-8,
+          "height": 1.6320957081361995e-8
         }
       },
       "image": null,
@@ -1645,11 +1648,12 @@
         "x": -4.383278470538805e-9,
         "y": -4.383278470538804e-9,
         "width": 9.792574248817199e-9,
-        "height": 9.792574248817199e-9
+        "height": 9.792574248817199e-9,
+        "scale": 0.8333333333333331
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 464643038599.68414
+        "maxScale": 5575716463196.21
       },
       "fade": {
         "fadeIn": [
@@ -1660,13 +1664,13 @@
       },
       "label": {
         "id": "glass-potassium-label",
-        "text": "Potassium ion ×~2.5",
+        "text": "Potassium ion ×100",
         "parent": "glass-network",
         "x": -1.2854935017845304e-8,
         "y": -1.2854935017845306e-8,
-        "width": 1.0255202569881492e-8,
+        "width": 9.715455066203519e-9,
         "height": 1.262312710214615e-9,
-        "fontSize": 4.898043189384545e-10
+        "fontSize": 4.8980431893845455e-11
       },
       "link": {
         "id": "glass-potassium-link",
@@ -1681,7 +1685,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 2e-7,
-      "count": "×6",
+      "count": "×60",
       "repeat": {
         "count": 4,
         "pattern": {
@@ -1710,7 +1714,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 696964557899.5262
+        "maxScale": 6969645578995.262
       },
       "fade": {
         "fadeIn": [
@@ -1721,13 +1725,13 @@
       },
       "label": {
         "id": "glass-sodium-label",
-        "text": "Sodium ion ×6",
+        "text": "Sodium ion ×60",
         "parent": "glass-network",
         "x": 1.016114993083039e-8,
         "y": -1.0161149930830395e-8,
-        "width": 6.237082264723247e-9,
+        "width": 6.716857823548112e-9,
         "height": 1.1220557424129909e-9,
-        "fontSize": 4.3538161683418177e-10
+        "fontSize": 4.353816168341818e-11
       },
       "link": {
         "id": "glass-sodium-link",
@@ -2196,34 +2200,35 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.0552174,
-      "count": "×~1.32 million",
+      "count": "×~2.97 million",
       "repeat": {
-        "count": 4,
+        "count": 9,
         "pattern": {
           "kind": "grid",
-          "cols": 2,
-          "rows": 2,
-          "pitchX": 0.005304285438858841,
-          "pitchY": 0.005304285438858841
+          "cols": 3,
+          "rows": 3,
+          "pitchX": 0.005304279034735698,
+          "pitchY": 0.005304279034735698
         },
         "region": {
-          "x": 0.0026521331132447054,
-          "y": 0.0026521331132447054,
-          "width": 0.010608570877717683,
-          "height": 0.010608570877717683
+          "x": 1.734723475976807e-18,
+          "y": 0,
+          "width": 0.015912837104207093,
+          "height": 0.015912837104207093
         }
       },
       "image": null,
       "place": {
         "parent": "display-pixel-neighbourhood",
-        "x": -9.60618471503331e-9,
-        "y": -9.606184715439886e-9,
+        "x": -0.005304279034735696,
+        "y": -0.005304279034735699,
         "width": 0.005304285438858841,
-        "height": 0.005304285438858841
+        "height": 0.005304285438858841,
+        "scale": 0.9999987926511087
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 857806.6748350436
+        "maxScale": 857807.7105082319
       },
       "fade": {
         "fadeIn": [
@@ -2234,10 +2239,10 @@
       },
       "label": {
         "id": "display-pixel-label",
-        "text": "Display pixel ×~1.32 million",
+        "text": "Display pixel ×~2.97 million",
         "parent": "display-pixel-neighbourhood",
-        "x": 0.005322982074708171,
-        "y": 0.0033261647556735636,
+        "x": 0.00001871264615718911,
+        "y": -0.0019781046728774196,
         "width": 0.004450643728745565,
         "height": 0.0003717415556843934,
         "fontSize": 0.0001442436711836317
@@ -2266,7 +2271,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 4589860.606164667
+        "maxScale": 4589866.147734472
       },
       "fade": {
         "fadeIn": [
@@ -2283,7 +2288,7 @@
         "y": 0.0013225762329066738,
         "width": 0.0007152828914301145,
         "height": 0.0001394032516900089,
-        "fontSize": 0.00005409144200110441
+        "fontSize": 0.00005409137669386188
       },
       "link": {
         "id": "red-subpixel-link",
@@ -2309,7 +2314,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 45898606.06164667
+        "maxScale": 45898661.477344714
       },
       "fade": {
         "fadeIn": [
@@ -2326,7 +2331,7 @@
         "y": 0.00013152055075088466,
         "width": 0.00022280068006130989,
         "height": 0.00002605330532974994,
-        "fontSize": 0.000010109239469643131
+        "fontSize": 0.000010109227264264066
       },
       "link": {
         "id": "oled-layer-stack-link",
@@ -2352,7 +2357,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 458986060.61646664
+        "maxScale": 458986614.7734471
       },
       "fade": {
         "fadeIn": [
@@ -2369,7 +2374,7 @@
         "y": 0.000016656463758222404,
         "width": 0.00003787611561042267,
         "height": 0.0000026053305329749943,
-        "fontSize": 0.000001010923946964313
+        "fontSize": 0.0000010109227264264065
       },
       "link": {
         "id": "oled-layer-stack-scale-window-1-link",
@@ -2395,7 +2400,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 5464153516.820332
+        "maxScale": 5464160113.967987
       },
       "fade": {
         "fadeIn": [
@@ -2412,7 +2417,7 @@
         "y": 0.000001889620844366138,
         "width": 0.000001881427964962172,
         "height": 2.3158493626444392e-7,
-        "fontSize": 8.985990639682783e-8
+        "fontSize": 8.985979790456946e-8
       },
       "link": {
         "id": "oled-electrodes-link",
@@ -2438,7 +2443,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 2185661406.728133
+        "maxScale": 2185664045.5871954
       },
       "fade": {
         "fadeIn": [
@@ -2455,7 +2460,7 @@
         "y": 0.000002769721318992589,
         "width": 0.0000024508074806744084,
         "height": 2.6053305329749944e-7,
-        "fontSize": 1.0109239469643131e-7
+        "fontSize": 1.0109227264264065e-7
       },
       "link": {
         "id": "oled-organic-layer-link",
@@ -2481,7 +2486,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 21856614067.281326
+        "maxScale": 21856640455.87195
       },
       "fade": {
         "fadeIn": [
@@ -2498,7 +2503,7 @@
         "y": 3.4978357858420075e-7,
         "width": 7.953935152977777e-7,
         "height": 5.4711603281868024e-8,
-        "fontSize": 2.122927176971082e-8
+        "fontSize": 2.1229246138573088e-8
       },
       "link": {
         "id": "oled-organic-layer-scale-window-1-link",
@@ -2513,7 +2518,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.0000015,
-      "count": "×~13.18 million",
+      "count": "×~29.66 million",
       "repeat": {
         "count": 10,
         "pattern": {
@@ -2538,7 +2543,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 72855380224.27109
+        "maxScale": 72855468186.23982
       },
       "fade": {
         "fadeIn": [
@@ -2549,13 +2554,13 @@
       },
       "label": {
         "id": "oled-emitter-molecule-label",
-        "text": "Emitter molecule ×~13.18 million",
+        "text": "Emitter molecule ×~29.66 million",
         "parent": "oled-organic-layer-scale-window-1",
         "x": 6.6658379532382e-8,
         "y": 4.8996007781431314e-8,
         "width": 7.486056614567323e-8,
         "height": 5.4711603281868035e-9,
-        "fontSize": 2.1229271769710826e-9
+        "fontSize": 2.122924613857309e-9
       },
       "link": {
         "id": "oled-emitter-molecule-link",
@@ -2581,7 +2586,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 2185661406.728133
+        "maxScale": 2185664045.5871954
       },
       "fade": {
         "fadeIn": [
@@ -2598,7 +2603,7 @@
         "y": -0.0000023794525063116515,
         "width": 0.0000021166064605824435,
         "height": 2.6053305329749944e-7,
-        "fontSize": 1.0109239469643131e-7
+        "fontSize": 1.0109227264264065e-7
       },
       "link": {
         "id": "oled-electroluminescence-link",
@@ -2624,7 +2629,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 4589860.606164667
+        "maxScale": 4589866.147734472
       },
       "fade": {
         "fadeIn": [
@@ -2641,7 +2646,7 @@
         "y": 0.001352379686716262,
         "width": 0.0008344967066684671,
         "height": 0.0001394032516900089,
-        "fontSize": 0.00005409144200110441
+        "fontSize": 0.00005409137669386188
       },
       "link": {
         "id": "green-subpixel-link",
@@ -2667,7 +2672,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 4589860.606164667
+        "maxScale": 4589866.147734472
       },
       "fade": {
         "fadeIn": [
@@ -2684,7 +2689,7 @@
         "y": -0.0013374779598114678,
         "width": 0.0007748897990492909,
         "height": 0.0001394032516900089,
-        "fontSize": 0.00005409144200110441
+        "fontSize": 0.00005409137669386188
       },
       "link": {
         "id": "blue-subpixel-link",
@@ -3330,31 +3335,32 @@
       "kind": "part",
       "status": "built",
       "sizeMm": 0.006,
-      "count": "×200",
+      "count": "×~1.2 thousand",
       "repeat": {
-        "count": 10,
+        "count": 60,
         "pattern": {
           "kind": "rows",
-          "pitch": 0.00023382659124223607
+          "pitch": 0.00003901862427029996
         },
         "region": {
           "x": 0.00013341754954914942,
-          "y": 0.0000014257718978184439,
-          "width": 0.00023411174562179977,
-          "height": 0.0023382659124223607
+          "y": 2.168404344971009e-19,
+          "width": 0.00003906620795843447,
+          "height": 0.0023411174562179976
         }
       },
       "image": "images/smartphone/graphite-particle.webp",
       "place": {
         "parent": "graphite-coating",
         "x": 0.00013341754954914942,
-        "y": -0.0010507938886922439,
+        "y": -0.0011510494159738486,
         "width": 0.00023411174562179977,
-        "height": 0.00023382659124223607
+        "height": 0.00023382659124223607,
+        "scale": 0.166869918699187
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 30199424.238971896
+        "maxScale": 180975843.18604353
       },
       "fade": {
         "fadeIn": [
@@ -3365,11 +3371,11 @@
       },
       "label": {
         "id": "graphite-particle-label",
-        "text": "Graphite particle ×200",
+        "text": "Graphite particle ×~1.2 thousand",
         "parent": "graphite-coating",
         "x": 0.0006104924936136372,
-        "y": -0.0007526843775824887,
-        "width": 0.0005787827631134945,
+        "y": -0.0008529399048640934,
+        "width": 0.000841865837255992,
         "height": 0.00006152749314622924,
         "fontSize": 0.000015364531334382695
       },
@@ -3397,7 +3403,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 301994242.38971895
+        "maxScale": 1809758431.860435
       },
       "fade": {
         "fadeIn": [
@@ -3414,7 +3420,7 @@
         "y": 0.00003752895056017793,
         "width": 0.00008145641589162345,
         "height": 0.000006145255101085016,
-        "fontSize": 0.0000015345816923500378
+        "fontSize": 2.560755222397116e-7
       },
       "link": {
         "id": "graphite-particle-scale-window-1-link",
@@ -3440,7 +3446,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 3019942423.8971896
+        "maxScale": 18097584318.60435
       },
       "fade": {
         "fadeIn": [
@@ -3457,7 +3463,7 @@
         "y": 0.000003697133445814717,
         "width": 0.000007892492224274923,
         "height": 6.152749314622923e-7,
-        "fontSize": 1.5364531334382692e-7
+        "fontSize": 2.563878094619551e-8
       },
       "link": {
         "id": "graphite-particle-scale-window-2-link",
@@ -3483,7 +3489,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 30199424238.971897
+        "maxScale": 180975843186.04352
       },
       "fade": {
         "fadeIn": [
@@ -3500,7 +3506,7 @@
         "y": 3.6380190706343774e-7,
         "width": 7.629409150132426e-7,
         "height": 6.152749314622923e-8,
-        "fontSize": 1.5364531334382692e-8
+        "fontSize": 2.563878094619551e-9
       },
       "link": {
         "id": "graphite-particle-scale-window-3-link",
@@ -3515,35 +3521,36 @@
       "kind": "view",
       "status": "planned",
       "sizeMm": 6.7094e-7,
-      "count": "×~1.6 thousand",
+      "count": "×~259.2 thousand",
       "repeat": {
-        "count": 8,
+        "count": 216,
         "pattern": {
           "kind": "grid",
-          "cols": 1,
-          "rows": 8,
+          "cols": 24,
+          "rows": 9,
           "pitchX": 9.598581570493792e-9,
           "pitchY": 2.6181496885371277e-8
         },
         "opacity": 0.25,
         "region": {
-          "x": 1.3341754954914944e-8,
-          "y": 1.2331055828142902e-8,
-          "width": 2.617915576791506e-8,
-          "height": 2.09449633965514e-7
+          "x": 1.8728939649743594e-9,
+          "y": 7.53059448416787e-9,
+          "width": 2.30365957691851e-7,
+          "height": 2.19050556653464e-7
         }
       },
       "image": null,
       "place": {
         "parent": "graphite-particle-scale-window-3",
-        "x": 1.3341754954914944e-8,
-        "y": -7.930418327065656e-8,
+        "x": -1.0851079409570425e-7,
+        "y": -9.719539305731724e-8,
         "width": 2.617915576791506e-8,
-        "height": 2.617915576791506e-8
+        "height": 2.617915576791506e-8,
+        "scale": 0.36664977494261786
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 270063709771.1142
+        "maxScale": 4414044955757.158
       },
       "fade": {
         "fadeIn": [
@@ -3554,13 +3561,13 @@
       },
       "label": {
         "id": "graphite-crystal-label",
-        "text": "Graphite crystal region ×~1.6 thousand",
+        "text": "Graphite crystal region ×~259.2 thousand",
         "parent": "graphite-particle-scale-window-3",
-        "x": 6.616759333437439e-8,
-        "y": -4.629493587841686e-8,
-        "width": 8.886361615479914e-8,
+        "x": -5.568495571624481e-8,
+        "y": -6.418614566507754e-8,
+        "width": 9.354064858399909e-8,
         "height": 5.469110501887043e-9,
-        "fontSize": 1.3657361186117949e-9
+        "fontSize": 2.279002750772934e-10
       },
       "link": {
         "id": "graphite-crystal-link",
@@ -3575,7 +3582,7 @@
       "kind": "part",
       "status": "built",
       "sizeMm": 1.42e-7,
-      "count": "×~3.2 thousand",
+      "count": "×~518.4 thousand",
       "repeat": {
         "count": 2,
         "pattern": {
@@ -3600,24 +3607,24 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 1350000000000
+        "maxScale": 16344457978075.516
       },
       "fade": {
         "fadeIn": [
-          1,
+          0.5,
           1.6
         ],
         "fadeInOf": "graphite-crystal"
       },
       "label": {
         "id": "graphite-carbon-sheet-label",
-        "text": "Carbon sheet ×~3.2 thousand",
+        "text": "Carbon sheet ×~518.4 thousand",
         "parent": "graphite-crystal",
         "x": 8.753804157966864e-9,
         "y": 3.8974447166999845e-9,
-        "width": 7.06051831060669e-9,
+        "width": 7.583519666947927e-9,
         "height": 6.115741666893489e-10,
-        "fontSize": 1.5272116523689963e-10
+        "fontSize": 1e-11
       },
       "link": {
         "id": "graphite-carbon-sheet-link",
@@ -3632,7 +3639,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 3.35e-7,
-      "count": "×~3.2 thousand",
+      "count": "×~518.4 thousand",
       "repeat": {
         "count": 2,
         "pattern": {
@@ -3656,24 +3663,24 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 1350000000000
+        "maxScale": 16344457978075.516
       },
       "fade": {
         "fadeIn": [
-          1,
+          0.5,
           1.6
         ],
         "fadeInOf": "graphite-crystal"
       },
       "label": {
         "id": "graphite-layer-gap-label",
-        "text": "Layer spacing ×~3.2 thousand",
+        "text": "Layer spacing ×~518.4 thousand",
         "parent": "graphite-crystal",
         "x": -9.152871493973481e-9,
         "y": 4.075120942059793e-9,
-        "width": 7.3220189887773085e-9,
+        "width": 7.845020345118545e-9,
         "height": 6.115741666893489e-10,
-        "fontSize": 1.5272116523689963e-10
+        "fontSize": 1e-11
       },
       "link": {
         "id": "graphite-layer-gap-link",
@@ -3688,7 +3695,7 @@
       "kind": "part",
       "status": "built",
       "sizeMm": 1.3e-7,
-      "count": "×~6.4 thousand",
+      "count": "×~1.04 million",
       "repeat": {
         "count": 4,
         "pattern": {
@@ -3715,24 +3722,24 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 1350000000000
+        "maxScale": 16344457978075.516
       },
       "fade": {
         "fadeIn": [
-          1,
+          0.5,
           1.6
         ],
         "fadeInOf": "graphite-crystal"
       },
       "label": {
         "id": "graphite-carbon-atom-label",
-        "text": "Carbon atom ×~6.4 thousand",
+        "text": "Carbon atom ×~1.04 million",
         "parent": "graphite-crystal",
         "x": 3.171011940373887e-9,
         "y": -7.122209428569114e-9,
         "width": 7.648894836490582e-9,
         "height": 6.880209375255175e-10,
-        "fontSize": 1.718113108915121e-10
+        "fontSize": 1.1249999999999998e-11
       },
       "link": {
         "id": "graphite-carbon-atom-link",
@@ -3758,11 +3765,11 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 1350000000000
+        "maxScale": 16344457978075.516
       },
       "fade": {
         "fadeIn": [
-          1,
+          0.5,
           1.6
         ],
         "fadeInOf": "graphite-crystal"
@@ -3775,7 +3782,7 @@
         "y": 6.2824451930655084e-9,
         "width": 6.4721417847228e-9,
         "height": 6.880209375255175e-10,
-        "fontSize": 1.718113108915121e-10
+        "fontSize": 1.1249999999999998e-11
       },
       "link": {
         "id": "anode-intercalation-link",
@@ -3790,7 +3797,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 1.5e-7,
-      "count": "×~1.06 thousand",
+      "count": "×~171.07 thousand",
       "repeat": {
         "count": 2,
         "pattern": {
@@ -3816,24 +3823,24 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 1350000000000
+        "maxScale": 16344457978075.516
       },
       "fade": {
         "fadeIn": [
-          1,
+          0.5,
           1.6
         ],
         "fadeInOf": "graphite-crystal"
       },
       "label": {
         "id": "anode-lithium-ion-label",
-        "text": "Lithium ion in graphite ×~1.06 thousand",
+        "text": "Lithium ion in graphite ×~171.07 thousand",
         "parent": "graphite-crystal",
         "x": -6.989387453809879e-9,
         "y": -6.9893874538098806e-9,
-        "width": 1.0198526448654107e-8,
+        "width": 1.0721527804995344e-8,
         "height": 6.115741666893489e-10,
-        "fontSize": 1.5272116523689963e-10
+        "fontSize": 1e-11
       },
       "link": {
         "id": "anode-lithium-ion-link",
@@ -4163,31 +4170,32 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.006,
-      "count": "×220",
+      "count": "×~1.2 thousand",
       "repeat": {
-        "count": 11,
+        "count": 60,
         "pattern": {
           "kind": "rows",
-          "pitch": 0.0010894315223737606
+          "pitch": 0.00020644656408177358
         },
         "region": {
           "x": 0.0010313373792593548,
-          "y": 0.0002015235493975226,
-          "width": 0.0010894315223737606,
-          "height": 0.011983746746111367
+          "y": -8.673617379884035e-19,
+          "width": 0.00020644656408177347,
+          "height": 0.012386793844906414
         }
       },
       "image": null,
       "place": {
         "parent": "cathode",
         "x": 0.0010313373792593548,
-        "y": -0.005245634062471281,
+        "y": -0.006090173640412321,
         "width": 0.0010894315223737606,
-        "height": 0.0010894315223737606
+        "height": 0.0010894315223737606,
+        "scale": 0.18949934882731084
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 6489659.772239841
+        "maxScale": 34246343.39062459
       },
       "fade": {
         "fadeIn": [
@@ -4198,11 +4206,11 @@
       },
       "label": {
         "id": "lco-particle-label",
-        "text": "LiCoO₂ particle ×220",
+        "text": "LiCoO₂ particle ×~1.2 thousand",
         "parent": "cathode",
         "x": 0.0027938540456744305,
-        "y": -0.003483117396056205,
-        "width": 0.002783931916642716,
+        "y": -0.004327656973997246,
+        "width": 0.004175897874964074,
         "height": 0.0003255404257364466,
         "fontSize": 0.00008129335059935647
       },
@@ -4230,7 +4238,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 64896597.72239841
+        "maxScale": 342463433.90624595
       },
       "fade": {
         "fadeIn": [
@@ -4247,7 +4255,7 @@
         "y": 0.00016929405417140787,
         "width": 0.00035503211524757887,
         "height": 0.00002863162219738539,
-        "fontSize": 0.0000071498355273539255
+        "fontSize": 0.0000013548891766559415
       },
       "link": {
         "id": "lco-particle-scale-window-1-link",
@@ -4273,7 +4281,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 648965977.2239841
+        "maxScale": 3424634339.0624595
       },
       "fade": {
         "fadeIn": [
@@ -4290,7 +4298,7 @@
         "y": 0.000016654318562460167,
         "width": 0.00003427896285149038,
         "height": 0.0000028631622197385393,
-        "fontSize": 7.149835527353925e-7
+        "fontSize": 1.3548891766559414e-7
       },
       "link": {
         "id": "lco-particle-scale-window-2-link",
@@ -4316,7 +4324,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 6489659772.239841
+        "maxScale": 34246343390.624596
       },
       "fade": {
         "fadeIn": [
@@ -4333,7 +4341,7 @@
         "y": 0.0000016379231707779542,
         "width": 0.000003305471417822286,
         "height": 2.863162219738539e-7,
-        "fontSize": 7.149835527353925e-8
+        "fontSize": 1.3548891766559414e-8
       },
       "link": {
         "id": "lco-particle-scale-window-3-link",
@@ -4348,34 +4356,35 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.000001391,
-      "count": "×880",
+      "count": "×~100.8 thousand",
       "repeat": {
-        "count": 4,
+        "count": 84,
         "pattern": {
           "kind": "grid",
-          "cols": 1,
+          "cols": 21,
           "rows": 4,
           "pitchX": 5.1094338399329364e-8,
           "pitchY": 2.525665412703168e-7
         },
         "region": {
-          "x": 6.208543007129327e-8,
-          "y": 3.958267864624671e-8,
-          "width": 2.525665412703168e-7,
-          "height": 0.0000010102661650812672
+          "x": 8.225207993921952e-9,
+          "y": 1.4031878008174045e-7,
+          "width": 0.0000010729811063859165,
+          "height": 8.087939622102796e-7
         }
       },
       "image": null,
       "place": {
         "parent": "lco-particle-scale-window-3",
-        "x": 6.208543007129328e-8,
-        "y": -3.392671332592285e-7,
+        "x": -5.027181759993717e-7,
+        "y": -2.385310318237347e-7,
         "width": 2.525665412703168e-7,
-        "height": 2.525665412703168e-7
+        "height": 2.525665412703168e-7,
+        "scale": 0.20230050323508267
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 27992781188.669342
+        "maxScale": 730199219416.3027
       },
       "fade": {
         "fadeIn": [
@@ -4386,13 +4395,13 @@
       },
       "label": {
         "id": "lco-lattice-label",
-        "text": "Layered oxide lattice ×880",
+        "text": "Layered oxide lattice ×~100.8 thousand",
         "parent": "lco-particle-scale-window-3",
-        "x": 3.1210851326605274e-7,
-        "y": -1.2243976697882532e-7,
-        "width": 3.1830465504955353e-7,
+        "x": -2.526950928046122e-7,
+        "y": -2.1703665543331557e-8,
+        "width": 4.6521449584165516e-7,
         "height": 2.8631622197385394e-8,
-        "fontSize": 7.149835527353926e-9
+        "fontSize": 1.3548891766559416e-9
       },
       "link": {
         "id": "lco-lattice-link",
@@ -4407,7 +4416,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 1.5e-7,
-      "count": "×~1.32 thousand",
+      "count": "×~151.2 thousand",
       "repeat": {
         "count": 3,
         "pattern": {
@@ -4433,7 +4442,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 383582190104.8547
+        "maxScale": 10005844503579.857
       },
       "fade": {
         "fadeIn": [
@@ -4444,13 +4453,13 @@
       },
       "label": {
         "id": "lithium-ions-label",
-        "text": "Lithium ion ×~1.32 thousand",
+        "text": "Lithium ion ×~151.2 thousand",
         "parent": "lco-lattice",
         "x": -5.5521132457700514e-8,
         "y": -5.552113245770053e-8,
-        "width": 7.663184570317999e-8,
+        "width": 7.947006221070517e-8,
         "height": 6.637764412760512e-9,
-        "fontSize": 1.6575702030915513e-9
+        "fontSize": 6.354430238516363e-11
       },
       "link": {
         "id": "lithium-ions-link",
@@ -4465,7 +4474,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 1.5e-7,
-      "count": "×~2.64 thousand",
+      "count": "×~302.4 thousand",
       "repeat": {
         "count": 3,
         "pattern": {
@@ -4489,7 +4498,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 383582190104.8547
+        "maxScale": 10005844503579.857
       },
       "fade": {
         "fadeIn": [
@@ -4500,13 +4509,13 @@
       },
       "label": {
         "id": "lco-cobalt-label",
-        "text": "Cobalt site ×~2.64 thousand",
+        "text": "Cobalt site ×~302.4 thousand",
         "parent": "lco-lattice",
         "x": -7.13526627927428e-8,
         "y": 2.306864828287167e-8,
-        "width": 7.663184570317999e-8,
+        "width": 7.947006221070517e-8,
         "height": 6.637764412760512e-9,
-        "fontSize": 1.6575702030915513e-9
+        "fontSize": 6.354430238516363e-11
       },
       "link": {
         "id": "lco-cobalt-link",
@@ -4521,31 +4530,32 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 2.8e-7,
-      "count": "×880",
+      "count": "×~604.8 thousand",
       "repeat": {
-        "count": 1,
+        "count": 6,
         "pattern": {
           "kind": "rows",
           "pitch": 2.848299177203249e-8
         },
         "region": {
-          "x": 2.2992452279698217e-8,
-          "y": -2.2992452279698204e-8,
-          "width": 3.4405684625405945e-8,
-          "height": 3.4405684625405945e-8
+          "x": 2.2992452279698214e-8,
+          "y": 4.083429531906096e-8,
+          "width": 2.8482991772032486e-8,
+          "height": 1.7089795063219493e-7
         }
       },
       "image": null,
       "place": {
         "parent": "lco-lattice",
         "x": 2.2992452279698214e-8,
-        "y": -2.2992452279698207e-8,
+        "y": -3.037318411102026e-8,
         "width": 3.4405684625405945e-8,
-        "height": 3.4405684625405945e-8
+        "height": 3.4405684625405945e-8,
+        "scale": 0.8278571428571427
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 205490458984.74356
+        "maxScale": 6474877806458.062
       },
       "fade": {
         "fadeIn": [
@@ -4556,13 +4566,13 @@
       },
       "label": {
         "id": "lco-oxygen-label",
-        "text": "Oxygen site ×880",
+        "text": "Oxygen site ×~604.8 thousand",
         "parent": "lco-lattice",
         "x": 6.464167039746646e-8,
-        "y": -6.464167039746644e-8,
-        "width": 4.541146412040296e-8,
+        "y": -7.202240222878849e-8,
+        "width": 7.947006221070517e-8,
         "height": 6.637764412760512e-9,
-        "fontSize": 1.6575702030915513e-9
+        "fontSize": 6.354430238516363e-11
       },
       "link": {
         "id": "lco-oxygen-link",
@@ -4588,7 +4598,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 115074657031.4564
+        "maxScale": 3001753351073.957
       },
       "fade": {
         "fadeIn": [
@@ -4605,7 +4615,7 @@
         "y": 6.486774379807412e-8,
         "width": 5.9602546658028876e-8,
         "height": 6.637764412760512e-9,
-        "fontSize": 1.6575702030915513e-9
+        "fontSize": 6.354430238516363e-11
       },
       "link": {
         "id": "cathode-intercalation-link",
@@ -5611,21 +5621,21 @@
           "kind": "grid",
           "cols": 29,
           "rows": 28,
-          "pitchX": 0.00005403503735962824,
+          "pitchX": 0.000054035037359628256,
           "pitchY": 0.00005407309020283926
         },
         "opacity": 0.25,
         "region": {
-          "x": -1.0842021724855044e-19,
+          "x": -2.168404344971009e-19,
           "y": 0.00002650380529646535,
-          "width": 0.001566255026564999,
+          "width": 0.0015662550265649992,
           "height": 0.001513247415972068
         }
       },
       "image": null,
       "place": {
         "parent": "cache-sram-subtile",
-        "x": -0.0007564905230347956,
+        "x": -0.0007564905230347958,
         "y": -0.0007034829124418646,
         "width": 0.00005327398049540814,
         "height": 0.00005327398049540814
@@ -5645,7 +5655,7 @@
         "id": "sram-array-region-label",
         "text": "SRAM array region ×~8.12 million",
         "parent": "cache-sram-subtile",
-        "x": -0.0005002993497208708,
+        "x": -0.000500299349720871,
         "y": -0.0005433969000083023,
         "width": 0.0005632253075527738,
         "height": 0.00004116313991691139,
@@ -5664,34 +5674,35 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.000145,
-      "count": "×~292.32 million",
+      "count": "×~397.88 million",
       "repeat": {
-        "count": 36,
+        "count": 49,
         "pattern": {
           "kind": "grid",
-          "cols": 6,
-          "rows": 6,
-          "pitchX": 0.00000772472717183418,
-          "pitchY": 0.00000772472717183418
+          "cols": 7,
+          "rows": 7,
+          "pitchX": 0.0000076105686422011635,
+          "pitchY": 0.0000076105686422011635
         },
         "region": {
-          "x": 0.0000034628087322015363,
-          "y": 0.0000034628087322015363,
-          "width": 0.000046348363031005076,
-          "height": 0.000046348363031005076
+          "x": 3.3881317890172014e-21,
+          "y": 3.3881317890172014e-21,
+          "width": 0.00005327398049540814,
+          "height": 0.00005327398049540814
         }
       },
       "image": null,
       "place": {
         "parent": "sram-array-region",
-        "x": -0.000015849009197383913,
-        "y": -0.000015849009197383913,
+        "x": -0.000022831705926603487,
+        "y": -0.000022831705926603487,
         "width": 0.00000772472717183418,
-        "height": 0.00000772472717183418
+        "height": 0.00000772472717183418,
+        "scale": 0.9852216748768472
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 589024227.4541155
+        "maxScale": 597859590.8659273
       },
       "fade": {
         "fadeIn": [
@@ -5702,10 +5713,10 @@
       },
       "label": {
         "id": "sram-bitcell-label",
-        "text": "SRAM bitcell ×~292.32 million",
+        "text": "SRAM bitcell ×~397.88 million",
         "parent": "sram-array-region",
-        "x": -0.000003991796602289662,
-        "y": -0.000008439800447636255,
+        "x": -0.000010974493331509236,
+        "y": -0.00001542249717685583,
         "width": 0.000017361324318697317,
         "height": 0.0000014001067998949449,
         "fontSize": 5.432713716770296e-7
@@ -5723,34 +5734,35 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.0002,
-      "count": "×~480 million",
+      "count": "×~2.88 billion",
       "repeat": {
-        "count": 5,
+        "count": 30,
         "pattern": {
           "kind": "grid",
           "cols": 5,
-          "rows": 1,
+          "rows": 6,
           "pitchX": 0.00001065479609908163,
-          "pitchY": 0.000008950028723228571
+          "pitchY": 0.000008878996749234692
         },
         "region": {
-          "x": -3.3881317890172014e-21,
-          "y": 0.0000018971170543517332,
-          "width": 0.000053273980495408155,
-          "height": 0.00001065479609908163
+          "x": 8.878996749234648e-7,
+          "y": -6.776263578034403e-21,
+          "width": 0.00005149818114556121,
+          "height": 0.000053273980495408155
         }
       },
       "image": null,
       "place": {
         "parent": "cpu-gpu-cores-scale-window-3",
-        "x": -0.000021309592198163265,
-        "y": 0.0000018971170543517332,
+        "x": -0.000020421692523239796,
+        "y": -0.00002219749187308674,
         "width": 0.00001065479609908163,
-        "height": 0.00001065479609908163
+        "height": 0.00001065479609908163,
+        "scale": 0.8333333333333333
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 427042564.9042337
+        "maxScale": 512451077.88508046
       },
       "fade": {
         "fadeIn": [
@@ -5761,11 +5773,11 @@
       },
       "label": {
         "id": "standard-cell-label",
-        "text": "Standard cell ×~480 million",
+        "text": "Standard cell ×~2.88 billion",
         "parent": "cpu-gpu-cores-scale-window-3",
-        "x": -0.000007657461203688041,
-        "y": 0.000010427915301050707,
-        "width": 0.000016163991607063026,
+        "x": -0.000006769561528764573,
+        "y": -0.000013666693626387764,
+        "width": 0.000016762657962880173,
         "height": 0.0000014001067998949453,
         "fontSize": 5.432713716770296e-7
       },
@@ -5782,7 +5794,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.00005,
-      "count": "×~1.92 billion",
+      "count": "×~11.52 billion",
       "repeat": {
         "count": 4,
         "pattern": {
@@ -5806,7 +5818,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 1708170259.6169348
+        "maxScale": 2049804311.5403218
       },
       "fade": {
         "fadeIn": [
@@ -5817,13 +5829,13 @@
       },
       "label": {
         "id": "transistor-label",
-        "text": "Transistor ×~1.92 billion",
+        "text": "Transistor ×~11.52 billion",
         "parent": "standard-cell",
         "x": 0.000003617010052719706,
         "y": -0.000002114813220533472,
-        "width": 0.0000029933317790857455,
+        "width": 0.0000031130650502491754,
         "height": 2.8002135997898903e-7,
-        "fontSize": 1.0865427433540593e-7
+        "fontSize": 9.054522861283826e-8
       },
       "link": {
         "id": "transistor-link",
@@ -5849,7 +5861,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 25420032615.42514
+        "maxScale": 30504039138.51017
       },
       "fade": {
         "fadeIn": [
@@ -5866,7 +5878,7 @@
         "y": -5.959829022628947e-7,
         "width": 2.0953322453600218e-7,
         "height": 7.000533999474726e-8,
-        "fontSize": 2.716356858385148e-8
+        "fontSize": 2.2636307153209566e-8
       },
       "link": {
         "id": "transistor-channel-link",
@@ -5892,7 +5904,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 5084006523.08503
+        "maxScale": 6100807827.702036
       },
       "fade": {
         "fadeIn": [
@@ -5909,7 +5921,7 @@
         "y": 6.60415104956817e-7,
         "width": 5.321478718374659e-7,
         "height": 6.222696888421978e-8,
-        "fontSize": 2.414539429675687e-8
+        "fontSize": 2.0121161913964055e-8
       },
       "link": {
         "id": "transistor-switching-link",
@@ -5935,7 +5947,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 50840065230.85028
+        "maxScale": 61008078277.02034
       },
       "fade": {
         "fadeIn": [
@@ -5952,7 +5964,7 @@
         "y": -6.80366488748456e-7,
         "width": 2.9933317790857455e-7,
         "height": 7.000533999474726e-8,
-        "fontSize": 2.716356858385148e-8
+        "fontSize": 2.2636307153209566e-8
       },
       "link": {
         "id": "gate-stack-link",
@@ -5978,7 +5990,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 255023736534.0519
+        "maxScale": 306028483840.8623
       },
       "fade": {
         "fadeIn": [
@@ -5995,7 +6007,7 @@
         "y": 2.060942396534903e-8,
         "width": 4.86641877277297e-9,
         "height": 2.352102406840269e-9,
-        "fontSize": 9.12666020181343e-10
+        "fontSize": 7.605550168177858e-10
       },
       "link": {
         "id": "transistor-gate-link",
@@ -6021,7 +6033,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 340031648712.0692
+        "maxScale": 408037978454.4831
       },
       "fade": {
         "fadeIn": [
@@ -6038,7 +6050,7 @@
         "y": 2.0555604888692537e-8,
         "width": 1.508589819559621e-8,
         "height": 2.352102406840269e-9,
-        "fontSize": 9.12666020181343e-10
+        "fontSize": 7.605550168177858e-10
       },
       "link": {
         "id": "gate-dielectric-link",
@@ -6081,7 +6093,7 @@
         "y": 2.9459206178184943e-9,
         "width": 3.74258937533574e-9,
         "height": 3.1260107109659116e-10,
-        "fontSize": 1.2129589878079047e-10
+        "fontSize": 1.0107991565065872e-10
       },
       "link": {
         "id": "hafnia-network-link",
@@ -6096,7 +6108,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 1.5e-7,
-      "count": "×~7.68 billion",
+      "count": "×~46.08 billion",
       "repeat": {
         "count": 4,
         "pattern": {
@@ -6132,13 +6144,13 @@
       },
       "label": {
         "id": "hafnium-site-label",
-        "text": "Hafnium site ×~7.68 billion",
+        "text": "Hafnium site ×~46.08 billion",
         "parent": "hafnia-network",
         "x": 1.312663519958232e-9,
         "y": 1.3126635199582318e-9,
-        "width": 1.3533470509026559e-9,
+        "width": 1.4034710157509023e-9,
         "height": 1.1722540166122165e-10,
-        "fontSize": 4.5485962042796417e-11
+        "fontSize": 3.790496836899701e-11
       },
       "link": {
         "id": "hafnium-site-link",
@@ -6153,7 +6165,7 @@
       "kind": "view",
       "status": "planned",
       "sizeMm": 1.5e-7,
-      "count": "×~13.44 billion",
+      "count": "×~80.64 billion",
       "repeat": {
         "count": 7,
         "pattern": {
@@ -6190,13 +6202,13 @@
       },
       "label": {
         "id": "hafnia-oxygen-site-label",
-        "text": "Oxide oxygen site ×~13.44 billion",
+        "text": "Oxide oxygen site ×~80.64 billion",
         "parent": "hafnia-network",
         "x": -1.3753184760185398e-9,
         "y": 1.37531847601854e-9,
         "width": 1.6540908399921348e-9,
         "height": 1.1722540166122165e-10,
-        "fontSize": 4.5485962042796417e-11
+        "fontSize": 3.790496836899701e-11
       },
       "link": {
         "id": "hafnia-oxygen-site-link",
@@ -6211,7 +6223,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 5.43099e-7,
-      "count": "×~155.52 billion",
+      "count": "×~933.12 billion",
       "repeat": {
         "count": 81,
         "pattern": {
@@ -6238,7 +6250,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 939142721802.2936
+        "maxScale": 1350000000000
       },
       "fade": {
         "fadeIn": [
@@ -6249,13 +6261,13 @@
       },
       "label": {
         "id": "silicon-lattice-label",
-        "text": "Silicon lattice ×~155.52 billion",
+        "text": "Silicon lattice ×~933.12 billion",
         "parent": "gate-stack",
         "x": -2.0059167196869434e-8,
         "y": -2.005916719686942e-8,
         "width": 3.218324948393858e-8,
         "height": 2.352102406840269e-9,
-        "fontSize": 9.12666020181343e-10
+        "fontSize": 7.605550168177858e-10
       },
       "link": {
         "id": "silicon-lattice-link",
@@ -6270,7 +6282,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 2.22e-7,
-      "count": "×~622.08 billion",
+      "count": "×~3732.48 billion",
       "repeat": {
         "count": 4,
         "pattern": {
@@ -6308,13 +6320,13 @@
       },
       "label": {
         "id": "silicon-atom-label",
-        "text": "Silicon atom ×~622.08 billion",
+        "text": "Silicon atom ×~3732.48 billion",
         "parent": "silicon-lattice",
         "x": 1.3939882624448607e-9,
         "y": 1.3939882624448603e-9,
-        "width": 1.5788919607368338e-9,
+        "width": 1.6333365111070696e-9,
         "height": 1.2732999683361562e-10,
-        "fontSize": 4.9406760998961376e-11
+        "fontSize": 4.117230083246781e-11
       },
       "link": {
         "id": "silicon-atom-link",
@@ -6329,21 +6341,21 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 2.35e-7,
-      "count": "×~155.52 billion",
+      "count": "×~14929.92 billion",
       "repeat": {
-        "count": 1,
+        "count": 16,
         "pattern": {
           "kind": "grid",
-          "cols": 1,
-          "rows": 1,
+          "cols": 4,
+          "rows": 4,
           "pitchX": 4.993515521188282e-10,
           "pitchY": 4.993515521188282e-10
         },
         "region": {
-          "x": -4.763954971140486e-10,
-          "y": 4.763954971140487e-10,
-          "width": 8.641208744324348e-10,
-          "height": 8.641208744324348e-10
+          "x": 2.726318310641937e-10,
+          "y": 1.225422825292291e-9,
+          "width": 1.997406208475313e-9,
+          "height": 1.9974062084753133e-9
         }
       },
       "image": null,
@@ -6352,11 +6364,12 @@
         "x": -4.763954971140486e-10,
         "y": 4.763954971140487e-10,
         "width": 8.641208744324348e-10,
-        "height": 8.641208744324348e-10
+        "height": 8.641208744324348e-10,
+        "scale": 0.5778723404255319
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 1350000000000
+        "maxScale": 2076583210603.829
       },
       "fade": {
         "fadeIn": [
@@ -6367,13 +6380,13 @@
       },
       "label": {
         "id": "silicon-bond-label",
-        "text": "Covalent bond ×~155.52 billion",
+        "text": "Covalent bond ×~14929.92 billion",
         "parent": "silicon-lattice",
         "x": -1.4491679241096778e-9,
         "y": 1.4491679241096782e-9,
-        "width": 1.6333365111070696e-9,
+        "width": 1.742225611847541e-9,
         "height": 1.2732999683361562e-10,
-        "fontSize": 4.9406760998961376e-11
+        "fontSize": 4.117230083246781e-11
       },
       "link": {
         "id": "silicon-bond-link",
@@ -6388,23 +6401,23 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 2.5e-7,
-      "count": "×~12.44 billion",
+      "count": "×~74.65 billion",
       "repeat": {
         "count": 4,
         "pattern": {
           "kind": "lattice",
           "lattice": "diamond",
-          "a": 2.1229805083657066e-9,
+          "a": 1.997034820354812e-9,
           "cols": 1,
           "rows": 1
         },
         "occupancy": 0.02,
         "seed": 19,
         "region": {
-          "x": -1.0110201866598493e-10,
-          "y": 3.197221935230914e-10,
-          "width": 1.6698644828880794e-9,
-          "height": 2.5115129072662314e-9
+          "x": -1.2336628117941214e-10,
+          "y": 2.724925605190061e-10,
+          "width": 1.5707998752039531e-9,
+          "height": 2.3625175586007894e-9
         }
       },
       "image": null,
@@ -6413,7 +6426,8 @@
         "x": -4.763954971140487e-10,
         "y": -4.763954971140486e-10,
         "width": 9.192775259919518e-10,
-        "height": 9.192775259919518e-10
+        "height": 9.192775259919518e-10,
+        "scale": 0.9406750615398496
       },
       "visibility": {
         "minScale": 0.02,
@@ -6428,13 +6442,13 @@
       },
       "label": {
         "id": "dopant-site-label",
-        "text": "Dopant site ×~12.44 billion",
+        "text": "Dopant site ×~74.65 billion",
         "parent": "silicon-lattice",
         "x": -1.4133707590080751e-9,
         "y": -1.4133707590080753e-9,
         "width": 1.4700028599963625e-9,
         "height": 1.2732999683361562e-10,
-        "fontSize": 4.9406760998961376e-11
+        "fontSize": 4.117230083246781e-11
       },
       "link": {
         "id": "dopant-site-link",
@@ -6492,18 +6506,18 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 8,
-      "count": "×1",
+      "count": "×2",
       "repeat": {
-        "count": 1,
+        "count": 2,
         "pattern": {
           "kind": "rows",
           "pitch": 0.12427959342778826
         },
         "region": {
-          "x": 0.01903204841658751,
-          "y": 0.011892543759579988,
-          "width": 0.994236747422306,
-          "height": 0.994236747422306
+          "x": 0.01903204841658749,
+          "y": 0.0740323404734741,
+          "width": 0.12427959342778826,
+          "height": 0.24855918685557654
         }
       },
       "image": null,
@@ -6512,11 +6526,12 @@
         "x": 0.01903204841658749,
         "y": 0.011892543759579965,
         "width": 0.994236747422306,
-        "height": 0.994236747422306
+        "height": 0.994236747422306,
+        "scale": 0.125
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 10000
+        "maxScale": 80000
       },
       "fade": {
         "fadeIn": [
@@ -6527,7 +6542,7 @@
       },
       "label": {
         "id": "ram-die-label",
-        "text": "DRAM die ×1",
+        "text": "DRAM die ×2",
         "parent": "ram",
         "x": 0.8356694470966566,
         "y": 0.5221842258177137,
@@ -6548,34 +6563,35 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 3.625,
-      "count": "×2",
+      "count": "×32",
       "repeat": {
-        "count": 2,
+        "count": 16,
         "pattern": {
           "kind": "grid",
-          "cols": 1,
+          "cols": 8,
           "rows": 2,
           "pitchX": 0.10207022931662972,
           "pitchY": 0.4082809172665189
         },
         "region": {
-          "x": 0.007082548878554057,
-          "y": 0.10797562444150224,
-          "width": 0.37000458127278274,
-          "height": 0.7782854985393017
+          "x": 0.08883745644463403,
+          "y": 0.20856612636086763,
+          "width": 0.8165618345330378,
+          "height": 0.5103511465831486
         }
       },
       "image": null,
       "place": {
         "parent": "ram-die",
-        "x": 0.007082548878554048,
-        "y": -0.09616483419175721,
+        "x": -0.26840834616357,
+        "y": 0.004425667727608202,
         "width": 0.37000458127278274,
-        "height": 0.37000458127278274
+        "height": 0.37000458127278274,
+        "scale": 0.27586206896551724
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 12297.284101271589
+        "maxScale": 356621.23893687606
       },
       "fade": {
         "fadeIn": [
@@ -6586,13 +6602,13 @@
       },
       "label": {
         "id": "dram-bank-label",
-        "text": "DRAM bank ×2",
+        "text": "DRAM bank ×32",
         "parent": "ram-die",
-        "x": 0.3190273873896752,
-        "y": 0.09875993488014684,
-        "width": 0.13407282538989793,
+        "x": 0.04353649234755114,
+        "y": 0.19935043679951225,
+        "width": 0.1452455608390561,
         "height": 0.026129784518192468,
-        "fontSize": 0.010138915029831138
+        "fontSize": 0.0012673643787288922
       },
       "link": {
         "id": "dram-bank-link",
@@ -6607,34 +6623,35 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.604,
-      "count": "×2",
+      "count": "×~4.1 thousand",
       "repeat": {
-        "count": 1,
+        "count": 128,
         "pattern": {
           "kind": "grid",
           "cols": 1,
-          "rows": 1,
+          "rows": 128,
           "pitchX": 0.061670832553107686,
           "pitchY": 0.002890628894246954
         },
         "region": {
           "x": 0.02108612894421862,
-          "y": 0.013176075727650397,
-          "width": 0.06165041850724435,
-          "height": 0.06165041850724435
+          "y": 0.000002041404586317075,
+          "width": 0.0028906288942469535,
+          "height": 0.3700004984636101
         }
       },
       "image": null,
       "place": {
         "parent": "dram-bank",
         "x": 0.02108612894421862,
-        "y": 0.013176075727650399,
+        "y": -0.18355289338009526,
         "width": 0.06165041850724435,
-        "height": 0.06165041850724435
+        "height": 0.06165041850724435,
+        "scale": 0.04688741721854305
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 73804.06434951906
+        "maxScale": 45648022.28623501
       },
       "fade": {
         "fadeIn": [
@@ -6645,13 +6662,13 @@
       },
       "label": {
         "id": "dram-subarray-label",
-        "text": "DRAM subarray ×2",
+        "text": "DRAM subarray ×~4.1 thousand",
         "parent": "dram-bank",
         "x": 0.10743133421796089,
-        "y": 0.06713054818753157,
-        "width": 0.06652682371284634,
+        "y": -0.12959842092021406,
+        "width": 0.1164219414974811,
         "height": 0.009724182901575321,
-        "fontSize": 0.003773190862135327
+        "fontSize": 0.0001301100297288044
       },
       "link": {
         "id": "dram-subarray-link",
@@ -6666,34 +6683,35 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.0283,
-      "count": "×2",
+      "count": "×~131.07 thousand",
       "repeat": {
-        "count": 1,
+        "count": 32,
         "pattern": {
           "kind": "grid",
-          "cols": 1,
+          "cols": 32,
           "rows": 1,
-          "pitchX": 0.0019270859294979693,
+          "pitchX": 0.001926575578351386,
           "pitchY": 0.002890628894246954
         },
         "region": {
-          "x": 0.0020816879535482183,
+          "x": -6.938893903907228e-18,
           "y": 0.0013007830024111293,
-          "width": 0.002888587489660621,
-          "height": 0.002888587489660621
+          "width": 0.06165041850724435,
+          "height": 0.001926575578351386
         }
       },
       "image": null,
       "place": {
         "parent": "dram-subarray",
-        "x": 0.0020816879535482183,
+        "x": -0.029861921464446488,
         "y": 0.0013007830024111293,
         "width": 0.002888587489660621,
-        "height": 0.002888587489660621
+        "height": 0.002888587489660621,
+        "scale": 0.6669611307420495
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 1575182.150781255
+        "maxScale": 1460736713.1595206
       },
       "fade": {
         "fadeIn": [
@@ -6704,13 +6722,13 @@
       },
       "label": {
         "id": "dram-mat-label",
-        "text": "DRAM mat ×2",
+        "text": "DRAM mat ×~131.07 thousand",
         "parent": "dram-subarray",
-        "x": 0.011133598419950598,
+        "x": -0.02081001099804411,
         "y": 0.006957044429093243,
-        "width": 0.00762076235772674,
+        "width": 0.018012711027354113,
         "height": 0.001620250061393515,
-        "fontSize": 0.0006286916636495827
+        "fontSize": 0.0000010164733908744111
       },
       "link": {
         "id": "dram-mat-link",
@@ -6725,35 +6743,36 @@
       "kind": "view",
       "status": "planned",
       "sizeMm": 0.00354,
-      "count": "×14",
+      "count": "×~8.39 million",
       "repeat": {
-        "count": 7,
+        "count": 64,
         "pattern": {
           "kind": "grid",
-          "cols": 1,
-          "rows": 7,
+          "cols": 8,
+          "rows": 8,
           "pitchX": 0.00024088574118724616,
           "pitchY": 0.00036132861178086924
         },
         "opacity": 0.25,
         "region": {
-          "x": 0.00016461722734383087,
-          "y": 0.00017964360359726803,
-          "width": 0.0003613286117808692,
-          "height": 0.0025293002824660848
+          "x": 0.000480750780081326,
+          "y": 0.000059200733003645116,
+          "width": 0.0019270859294979693,
+          "height": 0.002770186023653331
         }
       },
       "image": null,
       "place": {
         "parent": "dram-mat",
-        "x": 0.00016461722734383087,
-        "y": -0.0009043422317453398,
+        "x": -0.00036234931407403564,
+        "y": -0.0012054494082293973,
         "width": 0.00036132861178086924,
-        "height": 0.00036132861178086924
+        "height": 0.00036132861178086924,
+        "scale": 0.6666666666666666
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 12592557.872064833
+        "maxScale": 17516461433.22645
       },
       "fade": {
         "fadeIn": [
@@ -6764,13 +6783,13 @@
       },
       "label": {
         "id": "dram-cell-tile-label",
-        "text": "Cell tile ×14",
+        "text": "Cell tile ×~8.39 million",
         "parent": "dram-mat",
-        "x": 0.000709708914710303,
-        "y": -0.0005637311423294907,
-        "width": 0.0004219865248957959,
+        "x": 0.00018274237329243652,
+        "y": -0.0008648383188135482,
+        "width": 0.0007790520459614694,
         "height": 0.00007591568996264319,
-        "fontSize": 0.00002945691073060131
+        "fontSize": 3.176479346482535e-8
       },
       "link": {
         "id": "dram-cell-tile-link",
@@ -6785,35 +6804,36 @@
       "kind": "view",
       "status": "planned",
       "sizeMm": 0.000443,
-      "count": "×14",
+      "count": "×~536.87 million",
       "repeat": {
-        "count": 1,
+        "count": 64,
         "pattern": {
           "kind": "grid",
-          "cols": 1,
-          "rows": 1,
+          "cols": 8,
+          "rows": 8,
           "pitchX": 0.000030110717648405764,
           "pitchY": 0.00004516607647260865
         },
         "opacity": 0.25,
         "region": {
-          "x": 0.000020591695575871427,
-          "y": 0.000012867119469208942,
-          "width": 0.000045217111587266965,
-          "height": 0.00004521711158726696
+          "x": 0.00006022143529681158,
+          "y": 0.000007527679412101487,
+          "width": 0.00024088574118724614,
+          "height": 0.0003462732529566663
         }
       },
       "image": null,
       "place": {
         "parent": "dram-cell-tile",
-        "x": 0.000020591695575871427,
-        "y": 0.000012867119469208944,
+        "x": -0.000045166076472608595,
+        "y": -0.00015055358824202878,
         "width": 0.000045217111587266965,
-        "height": 0.000045217111587266965
+        "height": 0.000045217111587266965,
+        "scale": 0.6659142212189616
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 100626760.42236911
+        "maxScale": 210197537198.71744
       },
       "fade": {
         "fadeIn": [
@@ -6824,13 +6844,13 @@
       },
       "label": {
         "id": "dram-cell-patch-label",
-        "text": "Cell neighbourhood ×14",
+        "text": "Cell neighbourhood ×~536.87 million",
         "parent": "dram-cell-tile",
-        "x": 0.00010485053969805154,
-        "y": 0.00006551788878846466,
-        "width": 0.0000893294660475254,
+        "x": 0.00003909276764957151,
+        "y": -0.00009790281892277307,
+        "width": 0.00014211505962106314,
         "height": 0.000009496167578365969,
-        "fontSize": 0.0000036847160419197407
+        "fontSize": 2.6489368401762483e-9
       },
       "link": {
         "id": "dram-cell-patch-link",
@@ -6845,34 +6865,35 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.0000553,
-      "count": "×112",
+      "count": "×~34.36 billion",
       "repeat": {
-        "count": 8,
+        "count": 64,
         "pattern": {
           "kind": "grid",
-          "cols": 1,
+          "cols": 8,
           "rows": 8,
           "pitchX": 0.0000037663914617836362,
           "pitchY": 0.000005644483681209623
         },
         "region": {
-          "x": 0.0000025768703785624406,
-          "y": 3.062106879498272e-8,
-          "width": 0.000005644483681209624,
-          "height": 0.000045155869449676986
+          "x": 0.000007542989946498936,
+          "y": 9.696671785079804e-7,
+          "width": 0.000030131131694269086,
+          "height": 0.000043277777230251
         }
       },
       "image": null,
       "place": {
         "parent": "dram-cell-patch",
-        "x": 0.000002576870378562441,
-        "y": -0.0000197250718154387,
+        "x": -0.000005639380169743789,
+        "y": -0.0000187860257057257,
         "width": 0.000005644483681209624,
-        "height": 0.000005644483681209624
+        "height": 0.000005644483681209624,
+        "scale": 0.667269439421338
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 806105874.6312749
+        "maxScale": 2523509728429.047
       },
       "fade": {
         "fadeIn": [
@@ -6883,13 +6904,13 @@
       },
       "label": {
         "id": "dram-cell-label",
-        "text": "DRAM cell ×112",
+        "text": "DRAM cell ×~34.36 billion",
         "parent": "dram-cell-patch",
-        "x": 0.00001128430425250699,
-        "y": -0.000014284063253833643,
-        "width": 0.000007113782080466775,
+        "x": 0.0000030680537042007596,
+        "y": -0.000013345017144120645,
+        "width": 0.000012703182286547812,
         "height": 0.0000011883622139028598,
-        "fontSize": 4.6110994535888266e-7
+        "fontSize": 2.20744736681354e-10
       },
       "link": {
         "id": "dram-cell-link",
@@ -6915,7 +6936,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 4313051840.49926
+        "maxScale": 13501983574672.754
       },
       "fade": {
         "fadeIn": [
@@ -6932,7 +6953,7 @@
         "y": 0.0000012836889597317905,
         "width": 8.880183951463039e-7,
         "height": 1.4834408674679037e-7,
-        "fontSize": 5.756067715202305e-8
+        "fontSize": 1.8387089804835127e-11
       },
       "link": {
         "id": "dram-refresh-link",
@@ -6958,7 +6979,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 4313051840.49926
+        "maxScale": 13501983574672.754
       },
       "fade": {
         "fadeIn": [
@@ -6975,7 +6996,7 @@
         "y": 0.000001502550066191011,
         "width": 0.0000011417379366166764,
         "height": 1.4834408674679037e-7,
-        "fontSize": 5.756067715202305e-8
+        "fontSize": 1.8387089804835127e-11
       },
       "link": {
         "id": "dram-lines-link",
@@ -7033,18 +7054,18 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 8,
-      "count": "×1",
+      "count": "×2",
       "repeat": {
-        "count": 1,
+        "count": 2,
         "pattern": {
           "kind": "rows",
           "pitch": 0.09750572768324477
         },
         "region": {
-          "x": 0.08079184967249431,
-          "y": 0.10772246622999243,
-          "width": 0.7800458214659581,
-          "height": 0.7800458214659581
+          "x": 0.0807918496724943,
+          "y": 0.15647533007161477,
+          "width": 0.09750572768324475,
+          "height": 0.1950114553664895
         }
       },
       "image": null,
@@ -7053,11 +7074,12 @@
         "x": 0.0807918496724943,
         "y": 0.1077224662299924,
         "width": 0.7800458214659581,
-        "height": 0.7800458214659581
+        "height": 0.7800458214659581,
+        "scale": 0.125
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 10000
+        "maxScale": 80000
       },
       "fade": {
         "fadeIn": [
@@ -7068,11 +7090,11 @@
       },
       "label": {
         "id": "nand-die-label",
-        "text": "NAND die ×1",
+        "text": "NAND die ×2",
         "parent": "nand-storage",
         "x": 0.5561312765712327,
         "y": 0.7415083687616436,
-        "width": 0.39630486181115887,
+        "width": 0.3963048618111588,
         "height": 0.08425836504782701,
         "fontSize": 0.032694047024292384
       },
@@ -7089,7 +7111,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 4,
-      "count": "×4",
+      "count": "×8",
       "repeat": {
         "count": 4,
         "pattern": {
@@ -7116,7 +7138,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 15674.082563707621
+        "maxScale": 125392.66050966097
       },
       "fade": {
         "fadeIn": [
@@ -7127,13 +7149,13 @@
       },
       "label": {
         "id": "nand-plane-region-label",
-        "text": "NAND plane ×4",
+        "text": "NAND plane ×8",
         "parent": "nand-die",
         "x": 0.19932609916302418,
         "y": 0.10751651315096725,
-        "width": 0.11395494394340819,
+        "width": 0.11395494394340817,
         "height": 0.02050057924540221,
-        "fontSize": 0.007954663035461993
+        "fontSize": 0.0009943328794327492
       },
       "link": {
         "id": "nand-plane-region-link",
@@ -7148,7 +7170,7 @@
       "kind": "view",
       "status": "planned",
       "sizeMm": 0.5,
-      "count": "×256",
+      "count": "×512",
       "repeat": {
         "count": 64,
         "pattern": {
@@ -7176,7 +7198,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 125392.66050966097
+        "maxScale": 1003141.2840772878
       },
       "fade": {
         "fadeIn": [
@@ -7187,13 +7209,13 @@
       },
       "label": {
         "id": "nand-block-region-label",
-        "text": "Block group ×256",
+        "text": "Block group ×512",
         "parent": "nand-plane-region",
         "x": -0.08390081769019789,
         "y": -0.10006957589456297,
         "width": 0.046395017491916754,
         "height": 0.006781529774524122,
-        "fontSize": 0.0026313785369450216
+        "fontSize": 0.0003289223171181277
       },
       "link": {
         "id": "nand-block-region-link",
@@ -7208,35 +7230,35 @@
       "kind": "view",
       "status": "planned",
       "sizeMm": 0.025,
-      "count": "×~102.4 thousand",
+      "count": "×~204.8 thousand",
       "repeat": {
         "count": 400,
         "pattern": {
           "kind": "grid",
           "cols": 20,
           "rows": 20,
-          "pitchX": 0.0018143212833150154,
-          "pitchY": 0.0018143212833150154
+          "pitchX": 0.0018143212833150151,
+          "pitchY": 0.0018143212833150151
         },
         "opacity": 0.25,
         "region": {
-          "x": -6.938893903907228e-18,
-          "y": -3.469446951953614e-18,
-          "width": 0.03628642566630031,
-          "height": 0.03628642566630031
+          "x": 3.469446951953614e-18,
+          "y": 0,
+          "width": 0.036286425666300304,
+          "height": 0.036286425666300304
         }
       },
       "image": null,
       "place": {
         "parent": "nand-block-region",
-        "x": -0.017236052191492653,
-        "y": -0.01723605219149265,
+        "x": -0.01723605219149264,
+        "y": -0.017236052191492643,
         "width": 0.0018143212833150154,
         "height": 0.0018143212833150154
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 2507853.2101932196
+        "maxScale": 20062825.681545757
       },
       "fade": {
         "fadeIn": [
@@ -7247,13 +7269,13 @@
       },
       "label": {
         "id": "nand-string-region-label",
-        "text": "String-array region ×~102.4 thousand",
+        "text": "String-array region ×~204.8 thousand",
         "parent": "nand-block-region",
-        "x": -0.010375244683203177,
-        "y": -0.012948943850213154,
+        "x": -0.010375244683203163,
+        "y": -0.012948943850213147,
         "width": 0.014679673503301786,
         "height": 0.0009536526245424547,
-        "fontSize": 0.0003700376067578937
+        "fontSize": 0.00004625470084473671
       },
       "link": {
         "id": "nand-string-region-link",
@@ -7268,34 +7290,35 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.00623,
-      "count": "×~102.4 thousand",
+      "count": "×~2.85 billion",
       "repeat": {
-        "count": 1,
+        "count": 13924,
         "pattern": {
           "kind": "grid",
-          "cols": 1,
-          "rows": 1,
-          "pitchX": 0.00001537818719737807,
-          "pitchY": 0.00001537818719737807
+          "cols": 118,
+          "rows": 118,
+          "pitchX": 0.00001537560409588996,
+          "pitchY": 0.00001537560409588996
         },
         "region": {
-          "x": 0.0001033960509208289,
-          "y": 0.00006460902332888218,
-          "width": 0.00045212886380210183,
-          "height": 0.00045212886380210183
+          "x": 1.0842021724855044e-19,
+          "y": 1.0842021724855044e-19,
+          "width": 0.0018143212833150154,
+          "height": 0.0018143212833150154
         }
       },
       "image": null,
       "place": {
         "parent": "nand-string-region",
-        "x": 0.0001033960509208289,
-        "y": 0.00006460902332888217,
+        "x": -0.0008994728396095625,
+        "y": -0.0008994728396095625,
         "width": 0.00045212886380210183,
-        "height": 0.00045212886380210183
+        "height": 0.00045212886380210183,
+        "scale": 0.03400712789400658
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 10063616.413295424
+        "maxScale": 2367413430.4223995
       },
       "fade": {
         "fadeIn": [
@@ -7306,13 +7329,13 @@
       },
       "label": {
         "id": "nand-string-label",
-        "text": "NAND string ×~102.4 thousand",
+        "text": "NAND string ×~2.85 billion",
         "parent": "nand-string-region",
-        "x": 0.0006149163627101669,
-        "y": 0.0003842423890451428,
-        "width": 0.0005708761917950696,
+        "x": -0.0003879525278202246,
+        "y": -0.000579839473893302,
+        "width": 0.0005300993209525647,
         "height": 0.000047682631227122745,
-        "fontSize": 0.00001850188033789469
+        "fontSize": 0.000002312735042236836
       },
       "link": {
         "id": "nand-string-link",
@@ -7327,7 +7350,7 @@
       "kind": "view",
       "status": "planned",
       "sizeMm": 0.000704,
-      "count": "×~819.2 thousand",
+      "count": "×~22.81 billion",
       "repeat": {
         "count": 8,
         "pattern": {
@@ -7352,7 +7375,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 89057287.2937933
+        "maxScale": 20950263737.970947
       },
       "fade": {
         "fadeIn": [
@@ -7363,13 +7386,13 @@
       },
       "label": {
         "id": "nand-string-scale-window-1-label",
-        "text": "NAND string detail 704 nm ×~819.2 thousand",
+        "text": "NAND string detail 704 nm ×~22.81 billion",
         "parent": "nand-string",
-        "x": 0.00009312007544495736,
-        "y": -0.00007092033192894304,
-        "width": 0.00021339352049299696,
+        "x": 0.00011954945816334331,
+        "y": -0.00008674164173184533,
+        "width": 0.00020831272238602084,
         "height": 0.000011882511701798986,
-        "fontSize": 0.000004610668580203355
+        "fontSize": 1.9599449510481657e-8
       },
       "link": {
         "id": "nand-string-scale-window-1-link",
@@ -7384,7 +7407,7 @@
       "kind": "part",
       "status": "planned",
       "sizeMm": 0.000044,
-      "count": "×~13.11 million",
+      "count": "×~365.01 billion",
       "repeat": {
         "count": 16,
         "pattern": {
@@ -7408,7 +7431,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 1424916596.700693
+        "maxScale": 335204219807.53516
       },
       "fade": {
         "fadeIn": [
@@ -7419,13 +7442,13 @@
       },
       "label": {
         "id": "nand-cell-label",
-        "text": "NAND memory cell ×~13.11 million",
+        "text": "NAND memory cell ×~365.01 billion",
         "parent": "nand-string-scale-window-1",
         "x": 0.0000123254341797484,
         "y": -0.00001806664496879906,
-        "width": 0.000018372426926799034,
+        "width": 0.000018946565268261504,
         "height": 0.000001342742895355776,
-        "fontSize": 5.210129503151143e-7
+        "fontSize": 2.2147692544749735e-9
       },
       "link": {
         "id": "nand-cell-link",
@@ -7451,7 +7474,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 6109748107.21115
+        "maxScale": 1437286471531.2656
       },
       "fade": {
         "fadeIn": [
@@ -7468,7 +7491,7 @@
         "y": 7.260277660610376e-7,
         "width": 4.306037560968523e-7,
         "height": 8.3921430959736e-8,
-        "fontSize": 3.2563309394694643e-8
+        "fontSize": 1.3842307840468584e-10
       },
       "link": {
         "id": "nand-control-gate-link",
@@ -7494,7 +7517,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 24438992428.8446
+        "maxScale": 5749145886125.0625
       },
       "fade": {
         "fadeIn": [
@@ -7511,7 +7534,7 @@
         "y": 4.1647967021773803e-7,
         "width": 6.100219878038741e-7,
         "height": 8.3921430959736e-8,
-        "fontSize": 3.2563309394694643e-8
+        "fontSize": 1.3842307840468584e-10
       },
       "link": {
         "id": "nand-charge-trap-link",
@@ -7537,7 +7560,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 24438992428.8446
+        "maxScale": 5749145886125.0625
       },
       "fade": {
         "fadeIn": [
@@ -7554,7 +7577,7 @@
         "y": -8.072726314407744e-7,
         "width": 6.100219878038741e-7,
         "height": 8.3921430959736e-8,
-        "fontSize": 3.2563309394694643e-8
+        "fontSize": 1.3842307840468584e-10
       },
       "link": {
         "id": "nand-tunnel-oxide-link",
@@ -7580,7 +7603,7 @@
       },
       "visibility": {
         "minScale": 0.02,
-        "maxScale": 24438992428.8446
+        "maxScale": 5749145886125.0625
       },
       "fade": {
         "fadeIn": [
@@ -7597,7 +7620,7 @@
         "y": -8.117572370602841e-7,
         "width": 5.023710487796611e-7,
         "height": 8.3921430959736e-8,
-        "fontSize": 3.2563309394694643e-8
+        "fontSize": 1.3842307840468584e-10
       },
       "link": {
         "id": "nand-programming-link",
