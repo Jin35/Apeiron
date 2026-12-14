@@ -24,6 +24,7 @@ export {
   formatRepeatCount,
   gridMatchesCount,
   latticeBasis,
+  latticeNeighbourDistance,
   patternBounds,
   repeatDetail,
   repeatTotal,
@@ -113,6 +114,9 @@ export type { CssBox } from './project';
 
 export { createPlacement } from './placement';
 export type { WorldPlacement } from './placement';
+
+export { validateBounds } from './bounds';
+export type { BoundsOverflow, BoundsViolation, CopyOverlap } from './bounds';
 
 export { gridStep } from './grid';
 
