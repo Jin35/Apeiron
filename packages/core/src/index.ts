@@ -114,6 +114,9 @@ export type { CssBox } from './project';
 export { createPlacement } from './placement';
 export type { WorldPlacement } from './placement';
 
+export { validateBounds } from './bounds';
+export type { BoundsOverflow, BoundsViolation } from './bounds';
+
 export { gridStep } from './grid';
 
 export { mountShell } from './main';

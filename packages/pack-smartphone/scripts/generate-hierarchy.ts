@@ -11,6 +11,7 @@ import {
   latticeBasis,
   patternBounds,
   repeatTotal,
+  validateBounds,
   type CanvasObject,
   type LatticeKind,
   type NodeRepeat,
@@ -397,6 +398,9 @@ function place(
   // drawn in. Seat that repeat in a row on the parent's inner edge so every
   // copy, and the label, stays inside the parent.
   seatOverflowingScatters(objects);
+  // Grids, rows, lattices, and the copies around a scatter region still have
+  // to land inside the parent. Shrink a pattern that is larger, then slide it.
+  fitRepeatExtents(objects);
   // A node whose fit sits on the camera ceiling is invisible: the fade ends
   // exactly where the camera stops. The carbon disc is smaller than its bond,
   // and the die-wide transistor ladder now puts silicon and hafnia there too.
@@ -551,6 +555,259 @@ function seatOverflowingScatters(objects: CanvasObject[]): void {
     label.x = maxX > 0 ? Math.min(maxX, Math.max(-maxX, lx)) : lx;
     label.y = maxY > 0 ? Math.min(maxY, Math.max(-maxY, ly)) : ly;
   }
+}
+
+/**
+ * The repeat extent — copy rects, or the scatter region they sit in — has to
+ * lie inside the parent. A pattern larger than the parent is scaled down on
+ * that axis. Whatever still sticks out is slid back in. The label follows
+ * the representative copy.
+ */
+function fitRepeatExtents(objects: CanvasObject[]): void {
+  const byId = new Map(objects.map((object) => [object.id, object]));
+  for (const object of objects) {
+    const repeat = object.repeat;
+    const parent = object.parentId ? byId.get(object.parentId) : undefined;
+    const parentSize = payloadSize(parent);
+    const foot = drawnSize(object);
+    if (!repeat || !parent || !parentSize || !foot) continue;
+    if (validateBounds([parent, object]).length === 0) continue;
+    shrinkRepeat(object, parentSize, foot);
+    if (repeat.pattern.kind !== 'scatter') syncRepeatRegion(object, foot);
+    slideRepeatInside(object, parent, parentSize, foot, byId);
+  }
+  for (const label of objects) {
+    if (!label.id.endsWith('-label') || !label.parentId) continue;
+    const parent = byId.get(label.parentId);
+    const parentSize = payloadSize(parent);
+    if (!parent || !parentSize || labelClear(label, parentSize, byId)) continue;
+    const node = byId.get(label.id.slice(0, -'-label'.length));
+    if (!node || node.parentId !== label.parentId) continue;
+    reseatLabel(label, node, parentSize, byId);
+  }
+  const left = validateBounds(objects);
+  if (left.length > 0) {
+    const lines = left.map(
+      (violation) =>
+        `${violation.id} overflows ${violation.parentId} by ${violation.overflow.left},${violation.overflow.right},${violation.overflow.top},${violation.overflow.bottom}`,
+    );
+    throw new Error(`repeat still outside its parent:\n${lines.join('\n')}`);
+  }
+}
+
+function shrinkRepeat(
+  object: CanvasObject,
+  parent: { width: number; height: number },
+  foot: { w: number; h: number },
+): void {
+  const repeat = object.repeat;
+  if (!repeat) return;
+  const eps = boundsSlack(parent.width, parent.height);
+  const limitW = parent.width - 2 * eps;
+  const limitH = parent.height - 2 * eps;
+  if (repeat.pattern.kind === 'scatter' && repeat.region) {
+    const region = repeat.region;
+    object.repeat = {
+      ...repeat,
+      region: {
+        ...region,
+        width: Math.min(region.width, Math.max(0, limitW - foot.w)),
+        height: Math.min(region.height, Math.max(0, limitH - foot.h)),
+      },
+    };
+    return;
+  }
+  const bounds = patternBounds(repeat, object.x, object.y, foot.w, foot.h);
+  const spanW = bounds.right - bounds.left - foot.w;
+  const spanH = bounds.bottom - bounds.top - foot.h;
+  const sx = spanScale(spanW, foot.w, limitW, eps);
+  const sy = spanScale(spanH, foot.h, limitH, eps);
+  if (sx >= 1 && sy >= 1) return;
+  const pattern = repeat.pattern;
+  if (pattern.kind === 'grid') {
+    object.repeat = {
+      ...repeat,
+      pattern: { ...pattern, pitchX: pattern.pitchX * sx, pitchY: pattern.pitchY * sy },
+    };
+    return;
+  }
+  if (pattern.kind === 'rows') {
+    const stagger = (pattern.stagger ?? 0) * sx;
+    object.repeat = {
+      ...repeat,
+      pattern: {
+        kind: 'rows',
+        pitch: pattern.pitch * sy,
+        ...(pattern.stagger !== undefined ? { stagger } : {}),
+      },
+    };
+    return;
+  }
+  if (pattern.kind === 'lattice') {
+    const scale = Math.min(sx, sy);
+    object.repeat = { ...repeat, pattern: { ...pattern, a: pattern.a * scale } };
+  }
+}
+
+/** 1 when the span already fits. A zero room keeps a hair of pitch so copies still draw. */
+function spanScale(span: number, foot: number, limit: number, eps: number): number {
+  if (!(span > 0) || span + foot <= limit) return 1;
+  const room = limit - foot;
+  return (room > 0 ? room : eps * 0.25) / span;
+}
+
+function slideRepeatInside(
+  object: CanvasObject,
+  parent: CanvasObject,
+  parentSize: { width: number; height: number },
+  foot: { w: number; h: number },
+  byId: Map<string, CanvasObject>,
+): void {
+  const violation = validateBounds([parent, object])[0];
+  if (!violation) return;
+  const dx = axisNudge(violation.overflow.left, violation.overflow.right);
+  const dy = axisNudge(violation.overflow.top, violation.overflow.bottom);
+  const repeat = object.repeat;
+  if (repeat?.pattern.kind === 'scatter' && repeat.region) {
+    object.repeat = {
+      ...repeat,
+      region: { ...repeat.region, x: repeat.region.x + dx, y: repeat.region.y + dy },
+    };
+    return;
+  }
+  object.x += dx;
+  object.y += dy;
+  syncRepeatRegion(object, foot);
+  const label = byId.get(`${object.id}-label`);
+  if (!label || label.parentId !== object.parentId) return;
+  label.x += dx;
+  label.y += dy;
+  if (!labelClear(label, parentSize, byId)) reseatLabel(label, object, parentSize, byId);
+}
+
+function labelClear(
+  label: CanvasObject,
+  parent: { width: number; height: number },
+  byId: Map<string, CanvasObject>,
+): boolean {
+  const size = drawnSize(label);
+  if (!size || !insideParent(label.x, label.y, size.w, size.h, parent)) return false;
+  for (const other of byId.values()) {
+    if (other.id === label.id || other.parentId !== label.parentId) continue;
+    const box = drawnSize(other);
+    if (!box) continue;
+    if (overlaps(label.x, label.y, size.w, size.h, other.x, other.y, box.w, box.h)) return false;
+  }
+  return true;
+}
+
+/** Put the label back beside the moved copy, clear of its siblings. */
+function reseatLabel(
+  label: CanvasObject,
+  node: CanvasObject,
+  parent: { width: number; height: number },
+  byId: Map<string, CanvasObject>,
+): void {
+  const size = drawnSize(label);
+  const nodeSize = drawnSize(node);
+  if (!size || !nodeSize || label.payload.type !== 'text') return;
+  const gap = Math.max(Math.min(nodeSize.w, nodeSize.h) * 0.12, Math.min(size.w, size.h) * 0.35);
+  const preferred = Math.atan2(label.y - node.y, label.x - node.x);
+  const savedX = label.x;
+  const savedY = label.y;
+  const angles = Array.from({ length: 16 }, (_, index) => (index / 16) * Math.PI * 2).sort(
+    (a, b) => angleDistance(a, preferred) - angleDistance(b, preferred),
+  );
+  for (const stretch of [1, 1.15, 1.35, 1.6, 2, 2.6]) {
+    for (const angle of angles) {
+      const reach =
+        (halfExtent(nodeSize.w, nodeSize.h, angle) + halfExtent(size.w, size.h, angle) + gap) * stretch;
+      label.x = node.x + Math.cos(angle) * reach;
+      label.y = node.y + Math.sin(angle) * reach;
+      if (labelClear(label, parent, byId)) return;
+    }
+  }
+  label.x = savedX;
+  label.y = savedY;
+  clampLabel(label, parent);
+}
+
+function halfExtent(width: number, height: number, angle: number): number {
+  return (Math.abs(Math.cos(angle)) * width) / 2 + (Math.abs(Math.sin(angle)) * height) / 2;
+}
+
+function angleDistance(a: number, b: number): number {
+  const turn = Math.atan2(Math.sin(a - b), Math.cos(a - b));
+  return Math.abs(turn);
+}
+
+function insideParent(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  parent: { width: number; height: number },
+): boolean {
+  return Math.abs(x) + width / 2 <= parent.width / 2 && Math.abs(y) + height / 2 <= parent.height / 2;
+}
+
+function overlaps(
+  ax: number,
+  ay: number,
+  aw: number,
+  ah: number,
+  bx: number,
+  by: number,
+  bw: number,
+  bh: number,
+): boolean {
+  return Math.abs(ax - bx) < (aw + bw) / 2 && Math.abs(ay - by) < (ah + bh) / 2;
+}
+
+function clampLabel(label: CanvasObject, parent: { width: number; height: number }): void {
+  if (label.payload.type !== 'text') return;
+  const scale = label.scale !== undefined && Number.isFinite(label.scale) && label.scale > 0 ? label.scale : 1;
+  const width = label.payload.width * scale;
+  const height = label.payload.height * scale;
+  const eps = boundsSlack(parent.width, parent.height);
+  const maxX = parent.width / 2 - width / 2 - eps;
+  const maxY = parent.height / 2 - height / 2 - eps;
+  if (!(maxX > 0) || !(maxY > 0)) return;
+  label.x = Math.min(maxX, Math.max(-maxX, label.x));
+  label.y = Math.min(maxY, Math.max(-maxY, label.y));
+}
+
+function axisNudge(before: number, after: number): number {
+  if (before > 0 && after > 0) return (before - after) / 2;
+  if (before > 0) return before;
+  return -after;
+}
+
+function syncRepeatRegion(object: CanvasObject, foot: { w: number; h: number }): void {
+  const repeat = object.repeat;
+  if (!repeat || repeat.pattern.kind === 'scatter') return;
+  const bounds = patternBounds(repeat, object.x, object.y, foot.w, foot.h);
+  object.repeat = {
+    ...repeat,
+    region: {
+      x: (bounds.left + bounds.right) / 2,
+      y: (bounds.top + bounds.bottom) / 2,
+      width: bounds.right - bounds.left,
+      height: bounds.bottom - bounds.top,
+    },
+  };
+}
+
+function drawnSize(object: CanvasObject): { w: number; h: number } | null {
+  const payload = object.payload;
+  if (payload.type === 'group' || payload.type === 'link') return null;
+  if (!(payload.width > 0) || !(payload.height > 0)) return null;
+  const scale = object.scale !== undefined && Number.isFinite(object.scale) && object.scale > 0 ? object.scale : 1;
+  return { w: payload.width * scale, h: payload.height * scale };
+}
+
+function boundsSlack(width: number, height: number): number {
+  return Math.max(width, height) * 1e-6 + 1e-9;
 }
 
 function regionInside(
