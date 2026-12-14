@@ -4,6 +4,7 @@ import {
   frameOn,
   MAX_SCALE,
   projectCss,
+  repeatTotal,
   resolveWorldRect,
   viewBounds,
   type ViewBounds,
@@ -78,6 +79,14 @@ const hafniaPath = [
 ] as const;
 
 describe('smartphone deep zoom', () => {
+  it('keeps the researched device totals', () => {
+    expect(repeatTotal(smartphoneObjects, 'dram-cell')).toBe(2 ** 35);
+    expect(repeatTotal(smartphoneObjects, 'nand-cell')).toBe(365_009_305_600);
+    expect(repeatTotal(smartphoneObjects, 'sram-bitcell')).toBe(397_880_000);
+    expect(repeatTotal(smartphoneObjects, 'display-pixel')).toBe(2_965_950);
+    expect(repeatTotal(smartphoneObjects, 'transistor')).toBe(11_520_000_000);
+  });
+
   const opening = frameOn(smartphoneObjects, 'phone', view.width, view.height);
 
   it('places every hierarchy node and keeps the hand-authored parts', () => {

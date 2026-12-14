@@ -1,3 +1,4 @@
+import { enforceBounds } from './bounds';
 import { cameraFromLocation, initialCameraFor } from './bootstrap';
 import { boxFitScale, clampScale, deriveCameraLimits, type Camera, type ViewBounds } from './camera';
 import { resolveWorldRect } from './link';
@@ -40,6 +41,7 @@ export function openingCameraFor(pack: ContentPack, viewW: number, viewH: number
  * What the page mounts. A `?scale=` query still replaces the fitted camera.
  * `?focus=<id>` frames that node. `?into=1` multiplies by the pack's `intoFactor`.
  * `&i=<copyIndex>` frames that copy of a repeated node. Copy 0 is the authored one.
+ * A child that leaves its parent throws here in dev and test, and warns once in production.
  */
 export function bootFromLocation(
   search: string,
@@ -52,6 +54,7 @@ export function bootFromLocation(
   },
 ): BootSelection {
   const { id, pack } = options.resolvePack(search);
+  enforceBounds(pack.objects);
   const width = viewW > 0 ? viewW : 1280;
   const height = viewH > 0 ? viewH : 800;
   return {
