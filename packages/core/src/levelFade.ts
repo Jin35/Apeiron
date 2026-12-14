@@ -29,6 +29,10 @@ type Portal = {
   fit: number;
   x: number;
   y: number;
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
 };
 
 const SHOWN: LevelPlan = { opacity: () => 1 };
@@ -45,14 +49,18 @@ const SHOWN: LevelPlan = { opacity: () => 1 };
  * leave with that sibling; the active part's own children do not. No pack is
  * named here.
  *
- * The active portal is the entered one nearest `focus`. An equal distance
- * goes to the smaller id. It keeps its own fade curve, so a larger sibling
- * that finished earlier cannot blank the part under the camera. Every other
- * sibling still takes the furthest-along curve: panning onto a less-faded
- * neighbour does not bring the rest of the level back. Ancestor portals stay
- * applied. Children of any other entered portal stay at 0, including ones in
- * the viewport and ones whose own fade has already opened. Zooming out leaves
- * the range and the multiplier returns to 1.
+ * The active portal is the smallest entered one whose box contains `focus`.
+ * An equal area goes to the smaller id. When the focus sits in none of them,
+ * the nearest centre wins, with the same id tie. A portal that contains the
+ * focus keeps its own fade curve even before it is the active one, so a
+ * larger sibling that already finished cannot blank the part under the camera
+ * and then pop it back when its fit is crossed. Every other sibling still
+ * takes the furthest-along curve: panning onto a less-faded neighbour does
+ * not bring the rest of the level back. Ancestor portals stay applied.
+ * Children of an entered portal that does not contain the focus stay at 0.
+ * Children of one that does — the plate you are still inside — fade out over
+ * the active portal's range instead of dropping out in one step. Zooming out
+ * leaves the range and the multiplier returns to 1.
  */
 export function buildLevelPlan(
   objects: readonly CanvasObject[],
@@ -74,24 +82,26 @@ export function buildLevelPlan(
   const entered = portals.filter((portal) => scale / portal.fit >= portal.range[0]);
   if (entered.length === 0) return SHOWN;
 
-  const active = nearestPortal(entered, focus);
+  const active = choosePortal(entered, focus);
   const fading = fadingPortals(active, entered, parentOf);
   const open = openPortalIds(active, entered, parentOf);
   const blocked = new Set<string>();
   for (const portal of entered) {
     if (!open.has(portal.id)) blocked.add(portal.id);
   }
-  return { opacity: factorsFor(objects, fading, scale, blocked, parentOf) };
+  return { opacity: factorsFor(objects, portals, fading, active, scale, focus, blocked, parentOf) };
 }
 
 function factorsFor(
   objects: readonly CanvasObject[],
+  portals: readonly Portal[],
   fading: readonly Portal[],
+  active: Portal,
   scale: number,
+  focus: LevelFocus,
   blocked: ReadonlySet<string>,
   parentOf: ReadonlyMap<string, string | undefined>,
 ): (id: string) => number {
-  const active = fading[0];
   const factors = new Map<string, number>();
   const seen = new Set<string>();
   for (const object of objects) {
@@ -99,20 +109,23 @@ function factorsFor(
     seen.add(object.id);
     if (object.payload.type === 'group' || object.payload.type === 'link') continue;
     if (belongsToBlocked(object, blocked, parentOf)) {
-      factors.set(object.id, 0);
+      factors.set(object.id, leavingFactor(object, portals, active, scale, focus, blocked, parentOf));
       continue;
     }
-    // The part under the camera keeps its own curve, and so does the label
-    // it names. A larger sibling that already finished must not blank the
-    // part you zoomed to; it still holds the rest of the level down.
-    const own =
-      active !== undefined &&
-      (object.id === active.id || (active.labelId !== undefined && object.id === active.labelId));
+    // A part the focus is inside keeps its own curve, and so does the label
+    // it names — including before that part is the active portal. A larger
+    // sibling that already finished must not blank it and pop it back later.
+    const shelter = shelterPortal(object, portals, active, focus);
+    if (shelter) {
+      if (scale / shelter.fit >= shelter.range[0]) {
+        factors.set(object.id, relativeZoomAlpha({ fadeOut: shelter.range }, scale / shelter.fit));
+      }
+      continue;
+    }
     let factor = 1;
     let touched = false;
     for (const portal of fading) {
       if (object.parentId !== portal.parentId) continue;
-      if (own && portal.id !== active?.id) continue;
       const curve = relativeZoomAlpha({ fadeOut: portal.range }, scale / portal.fit);
       factor = touched ? Math.min(factor, curve) : curve;
       touched = true;
@@ -151,6 +164,82 @@ function factorsFor(
   return (id: string) => factors.get(id) ?? 1;
 }
 
+/**
+ * The part under the focus, or the active portal when the focus names that
+ * part or its label. Undefined when this object takes the sibling curve.
+ */
+function shelterPortal(
+  object: CanvasObject,
+  portals: readonly Portal[],
+  active: Portal,
+  focus: LevelFocus,
+): Portal | undefined {
+  for (const portal of portals) {
+    const named = object.id === portal.id || (portal.labelId !== undefined && object.id === portal.labelId);
+    if (!named) continue;
+    if (portal.id === active.id || contains(portal, focus)) return portal;
+  }
+  return undefined;
+}
+
+/**
+ * Opacity for a descendant of a blocked portal. A plate the focus is still
+ * inside fades its children out over the active range. Any other blocked
+ * branch stays hidden.
+ */
+function leavingFactor(
+  object: CanvasObject,
+  portals: readonly Portal[],
+  active: Portal,
+  scale: number,
+  focus: LevelFocus,
+  blocked: ReadonlySet<string>,
+  parentOf: ReadonlyMap<string, string | undefined>,
+): number {
+  const seen = new Set<string>();
+  let id = object.fade?.fadeInOf ?? object.parentId;
+  while (id && !seen.has(id)) {
+    seen.add(id);
+    if (blocked.has(id)) {
+      const portal = portals.find((entry) => entry.id === id);
+      if (portal && contains(portal, focus)) {
+        return relativeZoomAlpha({ fadeOut: active.range }, scale / active.fit);
+      }
+    }
+    id = parentOf.get(id);
+  }
+  return 0;
+}
+
+function choosePortal(entered: readonly Portal[], focus: LevelFocus): Portal {
+  const containing = entered.filter((portal) => contains(portal, focus));
+  if (containing.length > 0) return smallestPortal(containing);
+  return nearestPortal(entered, focus);
+}
+
+function smallestPortal(portals: readonly Portal[]): Portal {
+  let best = portals[0] as Portal;
+  let bestArea = areaOf(best);
+  for (let i = 1; i < portals.length; i += 1) {
+    const portal = portals[i];
+    if (!portal) continue;
+    const area = areaOf(portal);
+    if (area < bestArea || (area === bestArea && portal.id < best.id)) {
+      best = portal;
+      bestArea = area;
+    }
+  }
+  return best;
+}
+
+function areaOf(portal: Portal): number {
+  return Math.max(0, portal.right - portal.left) * Math.max(0, portal.bottom - portal.top);
+}
+
+function contains(portal: Portal, focus: LevelFocus): boolean {
+  return focus.x >= portal.left && focus.x <= portal.right && focus.y >= portal.top && focus.y <= portal.bottom;
+}
+
 function collectPortals(
   objects: readonly CanvasObject[],
   parentOf: ReadonlyMap<string, string | undefined>,
@@ -187,6 +276,10 @@ function collectPortals(
       fit,
       x: (box.left + box.right) / 2,
       y: (box.top + box.bottom) / 2,
+      left: box.left,
+      right: box.right,
+      top: box.top,
+      bottom: box.bottom,
     });
   }
   return portals;

@@ -235,6 +235,40 @@ describe('level handover', () => {
     expect(idsAt(deep, alpha)).toEqual(expect.arrayContaining(alphaChildren));
     expect(idsAt(deep, alpha)).not.toEqual(expect.arrayContaining(betaChildren));
   });
+
+  it('keeps the part under the focus and fades the plate behind it', () => {
+    const scene = overlappingPlate();
+    const partFit = fitOf(scene, 'part');
+    const plateFit = fitOf(scene, 'plate');
+    const focus = focusOn(scene, 'part');
+    expect(partFit).toBeGreaterThan(plateFit * 1.6);
+    // The plate has finished. The part the focus is inside is still fully there.
+    expect(opacity(scene, partFit, focus, 'part')).toBeCloseTo(1);
+    expect(opacity(scene, partFit, focus, 'part-label')).toBeCloseTo(1);
+    expect(opacity(scene, partFit, focus, 'marker')).toBeCloseTo(1);
+    expect(opacity(scene, partFit * 1.3, focus, 'part')).toBeCloseTo(0.5);
+    expect(opacity(scene, partFit * 1.3, focus, 'marker')).toBeCloseTo(0.5);
+    expect(opacity(scene, partFit * 1.6, focus, 'part')).toBeCloseTo(0);
+    expect(opacity(scene, partFit * 1.6, focus, 'marker')).toBeCloseTo(0);
+    // A nearer portal that does not contain the focus must not blank the part.
+    expect(opacity(scene, fitOf(scene, 'side'), focus, 'part')).toBeCloseTo(1);
+
+    const previous = new Map<string, number>();
+    const watched = ['part', 'part-label', 'marker', 'detail', 'plate'];
+    const start = plateFit * 0.8;
+    const end = partFit * 2;
+    for (let step = 0; step <= 120; step += 1) {
+      const scale = start * (end / start) ** (step / 120);
+      for (const id of watched) {
+        const value = opacity(scene, scale, focus, id);
+        const before = previous.get(id);
+        if (before !== undefined) {
+          expect(Math.abs(value - before), `${id} at ${scale}`).toBeLessThan(0.2);
+        }
+        previous.set(id, value);
+      }
+    }
+  });
 });
 
 type Scene = {
@@ -364,6 +398,38 @@ function sharedLevel(): Scene {
  * families. `beta` is smaller, so its fit — and its children's fade — starts
  * higher and overlaps `alpha`'s.
  */
+/**
+ * A large plate contains a smaller part. A third portal sits nearer the part
+ * than the plate does, without covering the part. The old nearest-centre rule
+ * blanked the part until its own fit, then popped it back.
+ */
+function overlappingPlate(): Scene {
+  const objects: CanvasObject[] = [
+    group('root'),
+    image('plate', 0, 0, 120, 140, 'root', undefined, 'plate-label'),
+    text('plate-label', 70, -80, 'Plate', 'root'),
+    text('marker', -8, 20, 'Marker', 'plate', { fadeIn: [1, 1.6], fadeInOf: 'plate' }),
+    image('part', -18, -36, 20, 28, 'root', undefined, 'part-label'),
+    text('part-label', -50, -70, 'Part', 'root'),
+    text('detail', -18, -36, 'Detail', 'part', { fadeIn: [1, 1.6], fadeInOf: 'part' }),
+    image('side', 5, -20, 36, 40, 'root', undefined, 'side-label'),
+    text('side-label', 30, -50, 'Side', 'root'),
+    text('side-child', 5, -20, 'S', 'side', { fadeIn: [1, 1.6], fadeInOf: 'side' }),
+  ];
+  const boxes = new Map<string, ViewBounds>([
+    ['plate', rect(0, 0, 120, 140)],
+    ['plate-label', rect(70, -80, 16, 6)],
+    ['marker', rect(-8, 20, 10, 6)],
+    ['part', rect(-18, -36, 20, 28)],
+    ['part-label', rect(-50, -70, 12, 6)],
+    ['detail', rect(-18, -36, 8, 6)],
+    ['side', rect(5, -20, 36, 40)],
+    ['side-label', rect(30, -50, 10, 6)],
+    ['side-child', rect(5, -20, 6, 4)],
+  ]);
+  return { objects, boxOf: (id) => boxes.get(id) };
+}
+
 function twoSiblingLevels(): CanvasObject[] {
   const reveal: ZoomFade = { fadeIn: [1, 2] };
   return [
